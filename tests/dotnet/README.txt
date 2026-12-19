@@ -1,5 +1,5 @@
-WinePS4's tests for .NET (Wine Mono), XNA games (FNA) and web views (wine-gecko).
-Every test writes what it saw to /data/WinePS4/dotnet-tests.log.
+WinePS4-X's tests for .NET (Wine Mono), XNA games (FNA) and web views (wine-gecko).
+Every test writes what it saw to /data/WinePS4-X/dotnet-tests.log.
 
 dotnet-console.exe       the .NET runtime and its JIT, 64-bit: 20 checks, ends with "ALL PASSED"
 dotnet-console32.exe     the same, 32-bit

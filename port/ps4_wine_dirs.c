@@ -31,7 +31,7 @@ static pthread_mutex_t dirs_lock = PTHREAD_MUTEX_INITIALIZER;
  * clean-up after an update). Each folder remembered is also appended to a log as a "dev ino path"
  * line; a process that doesn't know a descriptor reads what the others added since it last looked.
  * The desktop empties it at every start (ps4_dirs_reset). */
-#define FOLDER_LOG "/data/WinePS4/.folders"
+#define FOLDER_LOG "/data/WinePS4-X/.folders"
 
 static pthread_mutex_t log_lock = PTHREAD_MUTEX_INITIALIZER;
 static off_t log_read_pos;  /* how far this process has read the log */

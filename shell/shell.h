@@ -67,7 +67,7 @@ void ps4_local_kill( int pid );
 unsigned long long ps4_vm_backed_bytes( void );
 
 /* A program to start at the next start of the app (written by older versions; read and removed) */
-#define WINEPS4_LAUNCH_FILE "/data/WinePS4/launch.txt"
+#define WINEPS4_LAUNCH_FILE "/data/WinePS4-X/launch.txt"
 
 #ifdef __cplusplus
 }

@@ -1,6 +1,6 @@
-# Building WinePS4
+# Building WinePS4-X
 
-WinePS4 builds on **[ps4-kit](https://github.com/iHaiDeeZ/ps4-kit)**, the shared PS4 base of these ports. v01.31 was
+WinePS4-X builds on **[ps4-kit](https://github.com/iHaiDeeZ/ps4-kit)**, the shared PS4 base of these ports. v01.31 was
 built with ps4-kit `d01df4b` (since v00.72 it needs `dc7d7f0`: round robin threads and the starvation guard's watch of
 other processes; v00.71 was built with `56b3d86`). The steps below are how the release package is made, so the Wine changes and the build stay open to read.
 The build makes two images of the app: `wineps4.bin` and `wineps4-lite.bin` (without Mesa, for Windows' background
@@ -65,7 +65,7 @@ Everything runs in WSL (Ubuntu), with this repository at `~/wineps4` and ps4-kit
 
    `app/build.sh` compiles Wine's Unix side (ntdll, wineserver, win32u, `wineps4.drv` and the other modules' Unix
    halves) with `port/` and the desktop in `shell/` into one PS4 executable. `app/package.sh` puts it in
-   `out/WinePS4-vXX.YY.pkg` with the Windows side, the prefix, DXVK, Wine Mono, wine-gecko, gbe_fork, the fonts and the
+   `out/WinePS4-X-vXX.YY.pkg` with the Windows side, the prefix, DXVK, Wine Mono, wine-gecko, gbe_fork, the fonts and the
 root certificates.
 
 How the port works, and what changed in each version: [NOTES.md](../NOTES.md).

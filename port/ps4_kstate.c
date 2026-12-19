@@ -40,7 +40,7 @@ static struct
 #define KI_LOCKBLOCK   0x4   /* (ki_kiflag) blocked on a kernel lock: ki_lockname says which */
 #define KINFO_BUFFER   (2304u << 10)  /* kern.proc.all: a record a thread of the system, ~2100 of them */
 
-#define HEARTBEAT_FILE  "/data/WinePS4/.heartbeat"
+#define HEARTBEAT_FILE  "/data/WinePS4-X/.heartbeat"
 #define HEARTBEAT_MAGIC 0x57504842  /* "WPHB" */
 #define HEARTBEAT_SIZE  16384
 #define MAX_PIDS        64
@@ -463,7 +463,7 @@ static void report_process( long fd, int n, int pid, const char *name )
  * every thread of the system */
 static void report_all( const char *reason )
 {
-    long fd = kstate_syscall3( 5 /* SYS_open */, (long)"/data/WinePS4/hang.log", 0x0001 | 0x0008 | 0x0200, 0666 );
+    long fd = kstate_syscall3( 5 /* SYS_open */, (long)"/data/WinePS4-X/hang.log", 0x0001 | 0x0008 | 0x0200, 0666 );
     int mib[3] = { 1 /* CTL_KERN */, 14 /* KERN_PROC */, 0 /* KERN_PROC_ALL */ };
     size_t len = kinfo_size;
     struct ps4_line l;

@@ -332,7 +332,7 @@ static int gpu_used;  /* end_gpu found a GPU device in this process */
  * the same clock in every process), and Mesa's PS4 winsys asks before it opens the GPU
  * (ac_ps4_before_gpu_open), which waits until WINEPS4_GPU_WAIT seconds (30; Settings > Diagnostics > GPU
  * handover wait, 0: off) have passed since. Raw system calls at the end, as end_by_the_system. */
-#define GPU_ENDED "/data/WinePS4/gpu-ended"
+#define GPU_ENDED "/data/WinePS4-X/gpu-ended"
 
 static void record_gpu_end( void )
 {
@@ -457,7 +457,7 @@ void ps4_wine_exit( int status )
  * the program has not finished after WINEPS4_HANG_DUMP seconds (Settings > Diagnostics > Hang report
  * sets 20; off without it: services, explorer.exe and windowed programs run on), every thread
  * registered above writes its instruction pointer and the return addresses into the eboot on its
- * stack to /data/WinePS4/hang.log; twice more 30 s apart. Eboot addresses are as linked (the ELF
+ * stack to /data/WinePS4-X/hang.log; twice more 30 s apart. Eboot addresses are as linked (the ELF
  * vaddrs: the image is linked at its base): symbolize with llvm-symbolizer --obj=<elf>. */
 
 extern char __text_start[];  /* the linker script's: where the image starts (0x60000000) */
@@ -548,7 +548,7 @@ static void dump_handler( int sig, siginfo_t *info, void *context )
 
 static void dump_threads( const char *reason, int notice )
 {
-    FILE *f = fopen( "/data/WinePS4/hang.log", "a" );
+    FILE *f = fopen( "/data/WinePS4-X/hang.log", "a" );
     int i, j, waited;
 
     if (!f) return;
@@ -579,7 +579,7 @@ static void dump_threads( const char *reason, int notice )
         fprintf( f, "\n" );
     }
     fclose( f );
-    if (notice) fprintf( stderr, "wineps4: %s: thread stacks in /data/WinePS4/hang.log\n", reason );
+    if (notice) fprintf( stderr, "wineps4: %s: thread stacks in /data/WinePS4-X/hang.log\n", reason );
 }
 
 static int install_dump_handler( void )
@@ -614,7 +614,7 @@ void ps4_dump_threads_quiet( const char *reason )
     if (!install_dump_handler()) return;
     /* (FreeBSD's O_WRONLY | O_APPEND | O_CREAT: the C library's headers have Linux's numbers, its open
      * converts them) */
-    if ((fd = raw_syscall3( 5 /* SYS_open */, (long)"/data/WinePS4/hang.log", 0x0001 | 0x0008 | 0x0200, 0666 )) == -1)
+    if ((fd = raw_syscall3( 5 /* SYS_open */, (long)"/data/WinePS4-X/hang.log", 0x0001 | 0x0008 | 0x0200, 0666 )) == -1)
         return;
     l.len = 0;
     ps4_line_str( &l, "==== " );
@@ -1240,14 +1240,14 @@ void ps4_named_shm_unlink( const char *name )
  * which every process reads into memory of its own (WinePS4's memory layer refuses file mappings that run
  * code). One copy of them for all would need memory that maps in many processes, runs code and is not
  * counted again in each. The desktop puts the same 8 MiB of code (mov eax, 42; ret on every 16 KiB page)
- * in /data/WinePS4/codeprobe.bin and in named shared memory /wineps4-codeprobe (the package has a copy as
+ * in /data/WinePS4-X/codeprobe.bin and in named shared memory /wineps4-codeprobe (the package has a copy as
  * /app0/wine/codeprobe.bin); each program's process, before Wine starts, maps each one shared read-only,
  * shared read+exec and private read+exec, calls its code, and says what reading all 8 MiB took from its
  * memory (outside the 7: the pool). The lines start "wineps4: shared code test". */
 
 #define CODEPROBE_SIZE  ((size_t)8 << 20)
 #define CODEPROBE_PAGE  ((size_t)16 << 10)
-#define CODEPROBE_DATA  "/data/WinePS4/codeprobe.bin"
+#define CODEPROBE_DATA  "/data/WinePS4-X/codeprobe.bin"
 #define CODEPROBE_APP   "/app0/wine/codeprobe.bin"
 #define CODEPROBE_SHM   "/wineps4-codeprobe"
 

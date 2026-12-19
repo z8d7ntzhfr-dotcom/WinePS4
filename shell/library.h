@@ -34,7 +34,7 @@ using PathResolver = std::string (*)(const std::string &);
 // user removed. Reads a few small files; the PE titles it reads are kept.
 std::vector<LibraryItem> library_scan(PathResolver resolve);
 
-// The user's changes, kept in /data/WinePS4/library.txt
+// The user's changes, kept in /data/WinePS4-X/library.txt
 void library_add(const std::string &path);  // a program added by hand (shown again if it was removed)
 void library_remove(const std::string &key);
 void library_unhide_all();
@@ -48,7 +48,7 @@ void library_choose(const std::string &what, const std::string &key, const std::
 // Whether a program file can go into the Library (by its name: .exe, .lnk, .bat, .cmd, .com)
 bool library_accepts(const std::string &path);
 
-// Where it looks for a cover the user gives: /data/WinePS4/covers
+// Where it looks for a cover the user gives: /data/WinePS4-X/covers
 extern const char *const LIBRARY_COVERS;
 
 // The item's cover as a width x height picture (rounded corners in its alpha, not premultiplied), made

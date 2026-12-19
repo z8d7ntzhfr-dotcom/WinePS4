@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="WinePS4, Windows programs on the PS4" width="100%">
+  <img src="docs/images/banner.png" alt="WinePS4-X, Windows programs on the PS4" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/iHaiDeeZ/WinePS4/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/iHaiDeeZ/WinePS4?label=release&color=f2f5fb"></a>
+  <a href="https://github.com/z8d7ntzhfr-dotcom/WinePS4/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/z8d7ntzhfr-dotcom/WinePS4?label=release&color=f2f5fb"></a>
   <img alt="PS4 homebrew" src="https://img.shields.io/badge/PS4-homebrew-1f5fd6">
   <img alt="Wine 11" src="https://img.shields.io/badge/Wine-11.0-8e1838">
   <a href="LICENSE"><img alt="LGPL-2.1" src="https://img.shields.io/badge/license-LGPL--2.1-41b0ff"></a>
@@ -12,7 +12,7 @@
 <h3 align="center">Windows programs on the PS4.</h3>
 
 <p align="center">
-  <a href="https://github.com/iHaiDeeZ/WinePS4/releases/latest"><b>⬇ Get the latest release</b></a> ·
+  <a href="https://github.com/z8d7ntzhfr-dotcom/WinePS4/releases/latest"><b>⬇ Get the latest release</b></a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#controls">Controls</a> ·
   <a href="#the-desktop">The desktop</a> ·
@@ -25,8 +25,8 @@
 
 ## Overview
 
-WinePS4 brings [Wine](https://www.winehq.org) 11 to jailbroken PS4 consoles as a native app: no Linux, no virtual
-machine. Windows programs run on the PS4's own CPU, their windows are drawn by WinePS4's desktop, and their
+WinePS4-X brings [Wine](https://www.winehq.org) 11 to jailbroken PS4 consoles as a native app: no Linux, no virtual
+machine. Windows programs run on the PS4's own CPU, their windows are drawn by WinePS4-X's desktop, and their
 Direct3D goes through [DXVK](https://github.com/doitsujin/dxvk) to Vulkan on Mesa's RADV driver, ported to the PS4's
 GPU.
 
@@ -34,7 +34,7 @@ It installs as an app on the home screen and opens in a **Library** of your game
 windows, a taskbar, a Start menu and your files. Steam signs in and downloads games there, and DRM-free PC games run
 from your files. GTA IV and Bully: Scholarship Edition play.
 
-WinePS4 is early work. Steam and some games run, many programs don't yet, and the PS4's limits show: an app gets
+WinePS4-X is early work. Steam and some games run, many programs don't yet, and the PS4's limits show: an app gets
 seven processes and about 1 GiB of memory for all of them (see [Good to know](#good-to-know)).
 
 You bring your own programs: no Windows files, programs or games are in this repository or its releases. Wine's own
@@ -68,12 +68,12 @@ DLLs stand in for Windows'.
 
 **The Library and the quick menu**
 - **The Library**: your Steam games and programs as a grid of covers (Steam's own pictures, or yours), the screen
-  WinePS4 opens on. Cross starts a game. Triangle opens its menu and **its own settings**: Windows version,
+  WinePS4-X opens on. Cross starts a game. Triangle opens its menu and **its own settings**: Windows version,
   processor cores, DXVK or Wine's Direct3D, a frame cap, vertical sync and more.
 - **Start without Steam**: a Steam game you own and installed on the console can start without the Steam client
   (gbe_fork's Steam API), which leaves the PS4's processes and memory to the game.
 - **The quick menu**: **touch pad + L1 + R1**, in any game. Quit the game, give it the controller or take it back,
-  type into it, go to the Library, restart WinePS4 or exit.
+  type into it, go to the Library, restart WinePS4-X or exit.
 
 **Steam**
 - Start > Steam installs it from its own installer, then starts it. It signs in, and its store and library open in
@@ -82,12 +82,12 @@ DLLs stand in for Windows'.
   left out. While a game runs, Steam's web window waits instead of taking memory, and comes back when the game ends.
 
 **A desktop made for the PS4**
-- Windows 11's look, drawn by WinePS4 (no Microsoft artwork): a taskbar, the Start menu, desktop icons and shortcuts,
+- Windows 11's look, drawn by WinePS4-X (no Microsoft artwork): a taskbar, the Start menu, desktop icons and shortcuts,
   and windows you move, resize and maximize.
 - Files: the console's storage, USB drives and the C: drive, with copy, move, rename, search, a Recycle Bin and
   properties. Programs and installers (`.exe`, `.msi`, `.bat`) run from there.
 - Notepad, a hex editor, a Terminal with every program's output, and Task Manager.
-- Dark and light themes, nine wallpapers of WinePS4's own, or your photo.
+- Dark and light themes, nine wallpapers of WinePS4-X's own, or your photo.
 
 **Controls**
 - The DualShock 4 is the mouse on the desktop: the left stick or the touch pad moves the pointer, Cross clicks,
@@ -107,27 +107,27 @@ DLLs stand in for Windows'.
 keyboard helps: without one, programs get the mouse and the text you type on the PS4's keyboard, but no Enter, Esc,
 Tab or arrow keys.
 
-1. Download **`WinePS4-vXX.YY.pkg`** from the [releases page](https://github.com/iHaiDeeZ/WinePS4/releases/latest),
+1. Download **`WinePS4-X-vXX.YY.pkg`** from the [releases page](https://github.com/z8d7ntzhfr-dotcom/WinePS4/releases/latest),
    copy it to the PS4 (for example to `/data/pkg` over FTP), install it with GoldHEN's **Package Installer** and
-   start **WinePS4** from the home screen.
-2. The first start copies Windows' files into `/data/WinePS4/prefix`, which takes about a minute (the Terminal says
-   so). A program you start meanwhile starts once Windows is ready. WinePS4 opens in the **Library**; Circle goes to
+   start **WinePS4-X** from the home screen.
+2. The first start copies Windows' files into `/data/WinePS4-X/prefix`, which takes about a minute (the Terminal says
+   so). A program you start meanwhile starts once Windows is ready. WinePS4-X opens in the **Library**; Circle goes to
    the desktop.
 3. Copy your programs or their installers to the PS4 over FTP, anywhere under `/data` or onto a USB drive. In
    **Files**, find them and open them: Cross twice, or Square and **Run**. Installers install to the C: drive as on
    a PC, and Settings > Apps lists what's installed. Square on a program: **Add to Library**. Steam games join the
    Library by themselves once installed.
 4. **Steam:** download `SteamSetup.exe` from [store.steampowered.com](https://store.steampowered.com) on a PC, copy it
-   to **`/data/WinePS4/SteamSetup.exe`**, then open **Start > Steam**. Once Steam is installed, the same pin starts
+   to **`/data/WinePS4-X/SteamSetup.exe`**, then open **Start > Steam**. Once Steam is installed, the same pin starts
    it. Click a field to sign in with the PS4's keyboard, or use a USB keyboard.
 
 > **Tip:** right-click a program (Square) in Files, or its button on the taskbar, and choose **Create shortcut on
 > the desktop** to keep it on the desktop. Steam's game shortcuts (`.url`) work there too.
 
-**Updating WinePS4:** install the newer package on top of the old one. Your C: drive, programs and settings stay
-in `/data/WinePS4`.
+**Updating WinePS4-X:** install the newer package on top of the old one. Your C: drive, programs and settings stay
+in `/data/WinePS4-X`.
 
-**Closing WinePS4:** **Start > Power > Exit to the PS4 menu**, or **Exit to the PS4 menu** in the quick menu. It ends
+**Closing WinePS4-X:** **Start > Power > Exit to the PS4 menu**, or **Exit to the PS4 menu** in the quick menu. It ends
 every program first.
 
 ## Controls
@@ -171,7 +171,7 @@ front and the controller is the pointer again. Steam and other launchers keep th
 | L3, R3, sticks, D-pad | The same |
 
 **Hold L1+L2+R1+R2 for half a second** to give the controller to the program in front, or back to the pointer.
-WinePS4 remembers that for the program (Settings > Bluetooth & devices lists it, with **Forget**). A game that has no
+WinePS4-X remembers that for the program (Settings > Bluetooth & devices lists it, with **Forget**). A game that has no
 controller support gets the controller **as keys and the mouse**: left stick W A S D, right stick the mouse, R2 / L2
 the left / right mouse button, R1 / L1 the wheel, Cross Space, Square E, Circle Ctrl, Triangle R, OPTIONS Esc, touch
 pad Tab, L3 Shift, R3 V, the D-pad 1 to 4.
@@ -182,7 +182,7 @@ Settings > Bluetooth & devices > **Controller** sets who gets it: **Automatic**,
 
 ### The Library
 
-The screen WinePS4 opens on (Settings > System > **Start screen** can make it the desktop instead). It lists the
+The screen WinePS4-X opens on (Settings > System > **Start screen** can make it the desktop instead). It lists the
 Steam games installed on the console, the programs you ran, and those you added (Square on a program in Files or on
 the desktop: **Add to Library**), the last played first.
 
@@ -195,7 +195,7 @@ the desktop: **Add to Library**), the last played first.
 | Circle | The desktop (Start > Library or the desktop's Library icon brings it back) |
 
 A game's window hides the Library, and when the game ends the Library comes back. Covers come from
-`/data/WinePS4/covers/` (named after the game's Steam app id, title or program, `.jpg` or `.png`), a `cover.jpg` next
+`/data/WinePS4-X/covers/` (named after the game's Steam app id, title or program, `.jpg` or `.png`), a `cover.jpg` next
 to the program, Steam's own library pictures, or else the program's icon. Nothing is downloaded.
 
 **Game settings** (Triangle > Game settings) are a game's own: the Windows version it sees, its processor cores,
@@ -214,7 +214,7 @@ game keeps running behind it, but gets no buttons while it is open.
   later.
 - **Controller**: give it to the game, or back to the pointer (as L1+L2+R1+R2, and remembered).
 - **Type into (the game)**: the PS4's keyboard.
-- **Library**, **Restart WinePS4** and **Exit to the PS4 menu** (Cross twice).
+- **Library**, **Restart WinePS4-X** and **Exit to the PS4 menu** (Cross twice).
 
 Settings > System > **Quick menu** changes its buttons (**Change**, then hold the new ones together for 2 seconds),
 puts back the default, or turns it off.
@@ -249,7 +249,7 @@ them.
 | Where | What's there |
 |---|---|
 | Taskbar | Start, Search (opens Start), Files, Terminal and Settings, then the editors and programs you have open. A program's button brings its window to the front, or minimizes it when it's in front; Square on it gives **Close window**, **Paste text** (types the desktop's copied text into it), **Create shortcut on the desktop**, **End task** and **Task Manager**. The corner shows the keyboard, mouse and controller, and the clock. |
-| Start | Pinned: Files, Terminal, Settings, Task Manager, C: drive, Steam, the Library, **Wine config** (Wine's own winecfg: DLL overrides, Windows version, drives, audio), **Registry** (regedit) and **Tests** (the test programs). Your recent programs below. **Power**: **Restart WinePS4** or **Exit to the PS4 menu**, both after ending every program. |
+| Start | Pinned: Files, Terminal, Settings, Task Manager, C: drive, Steam, the Library, **Wine config** (Wine's own winecfg: DLL overrides, Windows version, drives, audio), **Registry** (regedit) and **Tests** (the test programs). Your recent programs below. **Power**: **Restart WinePS4-X** or **Exit to the PS4 menu**, both after ending every program. |
 | The desktop | This PS4, Recycle Bin, C: drive and Terminal, then what's in `C:\users\ps4\Desktop`, shortcuts included. |
 | Files | The places on the left: This PS4, Quick access (Desktop, Downloads, Documents, Pictures, Music, Videos), the Recycle Bin, Local Disk (C:), the whole PS4 (`/`), USB drives 1 to 8, Data (`/data`) and the PS4's own folders. Drag and drop moves on the same drive and copies to another (Ctrl copies, Shift moves). Square on a file: Run or Open, Edit in Notepad, Open in Hex editor, Set as desktop background, Create shortcut on the desktop, Cut, Copy, Rename, Delete, Delete for good, Properties. |
 | Terminal | The output of every program (the last 4000 lines). It opens by itself for console programs and `.bat` files. It has no command line. |
@@ -264,9 +264,9 @@ or media player.
 
 | Page | What's in it |
 |---|---|
-| System | The console, the memory for Windows programs, the storage left on `/data`, the **screen area** (the PS4's own Display Area setting at first, or 100% to 85%, for TVs that cut the picture's edges), the **Start screen** (Library or Desktop), **Remove WinePS4's files**, the **Quick menu**'s buttons, and the credits |
+| System | The console, the memory for Windows programs, the storage left on `/data`, the **screen area** (the PS4's own Display Area setting at first, or 100% to 85%, for TVs that cut the picture's edges), the **Start screen** (Library or Desktop), **Remove WinePS4-X's files**, the **Quick menu**'s buttons, and the credits |
 | Bluetooth & devices | **Mouse speed** and **Left stick and touch pad speed** (1 to 20, 10 at first), **Pointer size**, **Open the PS4's keyboard for a text field clicked** (on), and **Controller**: Automatic, Pointer or Programs, with the programs you gave the controller or the pointer |
-| Personalization | **Theme** (Dark or Light) and **Background**: a picture (WinePS4's own, or your photo) or a solid colour |
+| Personalization | **Theme** (Dark or Light) and **Background**: a picture (WinePS4-X's own, or your photo) or a solid colour |
 | Apps | Seven switches for programs, then **Installed apps**, each with its Uninstall button |
 | Diagnostics | Logs and reports, each with its own switch |
 
@@ -297,26 +297,26 @@ or media player.
 | Audio log, Vulkan log, Socket option log, Keyboard log | On | Programs' sound streams, swapchains and frames, refused socket options, and how keyboard presses arrive (never which keys) |
 | Hang report | Off | Where Wine is stuck, in `hang.log`, once a program has run for 20 s |
 | Wine debug messages | Off | Exceptions and DLL loading in `wine.log` |
-| Memory log | Off | Every mapping of WinePS4's memory layer (slow) |
+| Memory log | Off | Every mapping of WinePS4-X's memory layer (slow) |
 | Direct shared memory | Off | A test: programs' shared memory in the PS4's direct memory |
 | Threads take turns | On | Programs' threads get Windows-like time slices (round robin), so a game's busy threads don't keep a core from the others |
 | Starvation guard | On | A thread of the app left without a core for a second runs at a higher priority for a moment |
 
-Below them, each of WinePS4's speed-ups and fixes has its own off switch, in case a program misbehaves with it: fast
+Below them, each of WinePS4-X's speed-ups and fixes has its own off switch, in case a program misbehaves with it: fast
 waits, frames in shared memory, full-screen games shown directly, DXVK's call batching, the sound buffer and XACT's
 streaming, launchers' windows waiting during games, and more. Each row says what it does and since which version.
 
-The switches are saved in `/data/WinePS4/env.txt` and apply to programs started afterwards; the Starvation guard and
-Direct shared memory after **Start > Power > Restart WinePS4**.
+The switches are saved in `/data/WinePS4-X/env.txt` and apply to programs started afterwards; the Starvation guard and
+Direct shared memory after **Start > Power > Restart WinePS4-X**.
 
 ## Your files
 
-Everything lives in **`/data/WinePS4/`**:
+Everything lives in **`/data/WinePS4-X/`**:
 
 - `prefix/`: Wine's prefix. `prefix/drive_c` is the C: drive, and `C:\users\ps4` is your Windows user folder
   (Desktop, Documents, Downloads, ...). Z: is the whole console.
 - `SteamSetup.exe`: Steam's installer, when you put it there.
-- `run.txt`: a program to start every time WinePS4 starts, one argument per line (lines starting with `#` are
+- `run.txt`: a program to start every time WinePS4-X starts, one argument per line (lines starting with `#` are
   skipped).
 - `env.txt`: the Settings switches, and any environment variable as `NAME=value`.
 - `desktop.ini`, `recent.txt`: the theme, background, pointer speed, start screen and quick menu buttons, and your
@@ -328,8 +328,8 @@ Everything lives in **`/data/WinePS4/`**:
 - `ca-certificates.crt` (optional): your own list of root certificates, used instead of the package's.
 - `wine.log` (written again at every start), `hang.log`, `crash.log`, `boot-trace.log`: logs for bug reports.
 
-**Removing it:** use **Settings > System > Remove WinePS4's files**, then delete the app. Don't delete
-`/data/WinePS4` over FTP: `prefix/dosdevices/z:` is a link to the whole console, and an FTP client that follows it
+**Removing it:** use **Settings > System > Remove WinePS4-X's files**, then delete the app. Don't delete
+`/data/WinePS4-X` over FTP: `prefix/dosdevices/z:` is a link to the whole console, and an FTP client that follows it
 deletes elsewhere or never finishes.
 
 ## FAQ
@@ -356,16 +356,16 @@ No. Wine runs Windows programs with its own versions of Windows' DLLs, so no Win
 needed, and some programs that need Windows itself won't run.
 
 **Why does it say "The PS4 runs 7 Windows processes at once at most"?**
-The PS4 gives an app seven processes. WinePS4 starts Windows' background programs outside them and runs each
+The PS4 gives an app seven processes. WinePS4-X starts Windows' background programs outside them and runs each
 Chromium program in one process, but when seven programs run, close one before starting another.
 
-**WinePS4 froze.**
-Close it from the PS4's home screen, then [open an issue](https://github.com/iHaiDeeZ/WinePS4/issues) with
-`wine.log` and `hang.log` from `/data/WinePS4/`, the WinePS4 version, what you were running, and your PS4 model and
+**WinePS4-X froze.**
+Close it from the PS4's home screen, then [open an issue](https://github.com/z8d7ntzhfr-dotcom/WinePS4/issues) with
+`wine.log` and `hang.log` from `/data/WinePS4-X/`, the WinePS4-X version, what you were running, and your PS4 model and
 firmware. Never attach game files.
 
 **Does it run on a PS4 Pro?**
-It hasn't been tried on one. The package asks a Pro for its own mode and faster CPU, but WinePS4's GPU driver is
+It hasn't been tried on one. The package asks a Pro for its own mode and faster CPU, but WinePS4-X's GPU driver is
 set up for the base PS4's GPU, so games' 3D may not draw right there. Reports are welcome.
 
 ## Good to know
@@ -376,7 +376,7 @@ set up for the base PS4's GPU, so games' 3D may not draw right there. Reports ar
   When it's nearly gone, the Memory guard ends Steam's web window instead of letting the app stand still; Steam may
   then need starting again.
 - **CPU:** seven 1.6 GHz Jaguar cores, without AVX2. Launchers' web pages are drawn on the CPU, so they're slow.
-  WinePS4 runs wineserver and the desktop ahead of programs, and launchers' web helpers behind games.
+  WinePS4-X runs wineserver and the desktop ahead of programs, and launchers' web helpers behind games.
 - **Graphics:** one display mode, 1920 x 1080 at 60 Hz, and one program at a time on the GPU.
 - **Memory:** Windows' background programs, explorer and launchers (Steam and its web helper) run a smaller copy
   of the app without the GPU's driver, so they take about half as much of that memory.
@@ -394,23 +394,23 @@ set up for the base PS4's GPU, so games' 3D may not draw right there. Reports ar
 - **[Wine](https://www.winehq.org)** and its developers: everything that runs the programs
 - **[DXVK](https://github.com/doitsujin/dxvk)**: Direct3D on Vulkan
 - **[Mesa](https://mesa3d.org)**: the RADV Vulkan driver that draws the games
-- **[Proton](https://github.com/ValveSoftware/Proton)**: the defaults WinePS4 follows in places, and stability fixes
+- **[Proton](https://github.com/ValveSoftware/Proton)**: the defaults WinePS4-X follows in places, and stability fixes
   from its Wine
 - **[prospero-win](https://github.com/leolobato/playden-ps5)** and **[OrbisDesk](https://github.com/jl-casella/OrbisDesk)**:
-  the other Wine ports for PlayStation, whose fixes and ideas WinePS4 took up
+  the other Wine ports for PlayStation, whose fixes and ideas WinePS4-X took up
 - **[Wine Mono](https://gitlab.winehq.org/mono/wine-mono)**, **wine-gecko** and
   **[gbe_fork](https://github.com/Detanup01/gbe_fork)**: .NET, web pages, and Steam games without Steam
 - **[FreeType](https://freetype.org)**, **[FFmpeg](https://ffmpeg.org)** and **[stb](https://github.com/nothings/stb)**:
   fonts and pictures
 - **[OpenOrbis](https://github.com/OpenOrbis)** and **[PacBrew](https://github.com/PacBrew)**: the PS4 toolchains
-- **[GoldHEN](https://github.com/GoldHEN/GoldHEN)**: the homebrew enabler WinePS4 runs under
+- **[GoldHEN](https://github.com/GoldHEN/GoldHEN)**: the homebrew enabler WinePS4-X runs under
 
 Everyone involved, with licences, is listed in **[CREDITS.md](CREDITS.md)**.
 
 ## License and disclaimer
 
 Released under the **GNU Lesser General Public License v2.1 or later**, as Wine. See [LICENSE](LICENSE). The
-pieces it carries keep their own licences, listed in [CREDITS.md](CREDITS.md). WinePS4 is made by
+pieces it carries keep their own licences, listed in [CREDITS.md](CREDITS.md). WinePS4-X is made by
 **iHaiDeeZ / ShiroKlein**.
 
 This is a fan-made project with no ties to Sony Interactive Entertainment, Microsoft, Valve or the Wine project.

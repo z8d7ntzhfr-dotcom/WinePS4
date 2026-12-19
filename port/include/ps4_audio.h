@@ -12,7 +12,7 @@
 
 #include <stdint.h>
 
-#define PS4_AUDIO_SOCKET   "/data/WinePS4/.audio"
+#define PS4_AUDIO_SOCKET   "/data/WinePS4-X/.audio"
 #define PS4_AUDIO_MAGIC    0x55413457  /* "W4AU" */
 #define PS4_AUDIO_VERSION  1
 #define PS4_AUDIO_RATE     48000       /* the port's */

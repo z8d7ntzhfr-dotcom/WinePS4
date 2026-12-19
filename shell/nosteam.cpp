@@ -19,7 +19,7 @@ namespace shell {
 
 namespace {
 
-const char *const C_DRIVE = "/data/WinePS4/prefix/drive_c";
+const char *const C_DRIVE = "/data/WinePS4-X/prefix/drive_c";
 const char *const GBE_DIR = "/app0/wine/gbe";  // (app/package.sh: deps/gbe-out from scripts/build-gbe.ps1)
 const unsigned long long STEAM_ID_BASE = 76561197960265728ull;  // (an individual account's Steam ID less its account ID)
 

@@ -1,6 +1,6 @@
 /* WinePS4's first test program: a Windows console program touching the basics a game needs, as a
  * 64-bit program (hello.exe) and a 32-bit one (hello32.exe: WoW64). Its output goes to
- * /data/WinePS4/wine.log. Build: tests/build.sh. */
+ * /data/WinePS4-X/wine.log. Build: tests/build.sh. */
 #include <windows.h>
 #include <stdio.h>
 

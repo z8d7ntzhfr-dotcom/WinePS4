@@ -10,7 +10,7 @@
 
 namespace shell {
 
-const char *const PROFILES_DIR = "/data/WinePS4/profiles";
+const char *const PROFILES_DIR = "/data/WinePS4-X/profiles";
 
 namespace {
 

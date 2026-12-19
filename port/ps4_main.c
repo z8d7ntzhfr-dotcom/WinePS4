@@ -1,17 +1,17 @@
-/* WinePS4: the app's entry point - the desktop (shell/) on the main thread, and Wine's loader
+/* WinePS4-X: the app's entry point - the desktop (shell/) on the main thread, and Wine's loader
  * (loader/main.c) on a thread of its own for the program picked there.
  *
- *  /data/WinePS4/wine.log   everything Wine writes to stdout/stderr, and the program's console output
+ *  /data/WinePS4-X/wine.log   everything Wine writes to stdout/stderr, and the program's console output
  *                           (also shown in the desktop's Terminal), each line with the seconds since
  *                           the app started
- *  /data/WinePS4/env.txt    optional KEY=VALUE lines put in the environment first (WINEDEBUG=+server);
+ *  /data/WinePS4-X/env.txt    optional KEY=VALUE lines put in the environment first (WINEDEBUG=+server);
  *                           the desktop's Settings write its switches there
- *  /data/WinePS4/launch.txt the program to run now (one argument per line): the desktop writes it,
+ *  /data/WinePS4-X/launch.txt the program to run now (one argument per line): the desktop writes it,
  *                           then restarts the app; removed once read
- *  /data/WinePS4/run.txt    optional, for testing: a program to run at every start, like launch.txt
- *  /data/WinePS4/prefix     the Wine prefix, copied from the package (/app0/wine/prefix) on first run
- *  /data/WinePS4/crash.log  ps4-kit's report of a crash (boot-trace.log: the start up to it)
- *  /data/WinePS4/hang.log   where Wine's threads are when the program has not finished after
+ *  /data/WinePS4-X/run.txt    optional, for testing: a program to run at every start, like launch.txt
+ *  /data/WinePS4-X/prefix     the Wine prefix, copied from the package (/app0/wine/prefix) on first run
+ *  /data/WinePS4-X/crash.log  ps4-kit's report of a crash (boot-trace.log: the start up to it)
+ *  /data/WinePS4-X/hang.log   where Wine's threads are when the program has not finished after
  *                           WINEPS4_HANG_DUMP seconds (Settings > Diagnostics > Hang report; off
  *                           without it: services, explorer.exe and windowed programs run on)
  *
@@ -48,8 +48,8 @@
 #include "include/ps4_line.h"
 #include "include/ps4_prio.h"
 
-#define DESKTOP_LOCK_FILE "/data/WinePS4/.desktop-lock"  /* locked by the desktop while it runs */
-#define DESKTOP_PID_FILE  "/data/WinePS4/.desktop-pid"   /* the desktop's pid, written as it starts */
+#define DESKTOP_LOCK_FILE "/data/WinePS4-X/.desktop-lock"  /* locked by the desktop while it runs */
+#define DESKTOP_PID_FILE  "/data/WinePS4-X/.desktop-pid"   /* the desktop's pid, written as it starts */
 
 /* a system call before anything is set up: no errno, no libc (-errno when it failed) */
 static long early_syscall3( long number, long a, long b, long c )
@@ -173,7 +173,7 @@ void ps4_kit_configure_heap( ps4_kit_heap_options *options )
 #define WINEPS4_VERSION "00.00"
 #endif
 
-#define DATA_DIR   "/data/WinePS4"
+#define DATA_DIR   "/data/WinePS4-X"
 #define PREFIX_DIR DATA_DIR "/prefix"
 
 PS4_DIAG_DATA_DIR( DATA_DIR );
@@ -702,17 +702,17 @@ static void mend_prefix( const char *what )
            (copied_bytes - bytes) >> 20, (long)(time( NULL ) - start), ok ? "" : ", with errors (above)" );
     if (prefix_broken( still, sizeof(still) ))
     {
-        logf_( "wineps4: the C: drive is still missing %s: is /data full? Settings > System > Remove WinePS4's "
+        logf_( "wineps4: the C: drive is still missing %s: is /data full? Settings > System > Remove WinePS4-X's "
                "files makes it again\n", still );
         ps4_shell_notice( "The C: drive is missing Windows' files and could not be mended (is /data full?): "
-                          "Settings > System > Remove WinePS4's files makes it again" );
+                          "Settings > System > Remove WinePS4-X's files makes it again" );
     }
     else
     {
         if (copied_files == files)
             snprintf( notice, sizeof(notice), "The C: drive's link was missing: made again" );
         else
-            snprintf( notice, sizeof(notice), "The C: drive was missing Windows' files: %u put back from WinePS4's "
+            snprintf( notice, sizeof(notice), "The C: drive was missing Windows' files: %u put back from WinePS4-X's "
                       "package%s", copied_files - files, links ? ", and its link made again" : "" );
         ps4_shell_notice( notice );
     }
@@ -1593,7 +1593,7 @@ static void add_registry_keys( const char *dir, const char *status, const char *
         free( delta );
         return;
     }
-    memcpy( mark, keys, end + 1 - keys );  /* "\n[Software\\Wine\\WinePS4\\MonoSupport\\<version>]" */
+    memcpy( mark, keys, end + 1 - keys );  /* "\n[Software\\Wine\\WinePS4-X\\MonoSupport\\<version>]" */
     mark[end + 1 - keys] = 0;
     if (!(text = read_whole( PREFIX_DIR "/system.reg" )) || strstr( text, mark ))
     {
@@ -1856,7 +1856,7 @@ static void *freeze_watch( void *arg )
         }
         else ps4_line_str( &text, "free" );
         ps4_calls_report( &text );
-        ps4_line_str( &text, ": its threads go into /data/WinePS4/hang.log" );
+        ps4_line_str( &text, ": its threads go into /data/WinePS4-X/hang.log" );
         freeze_log( &text );
         text.text[text.len] = 0;
         /* the kernel's view first (its own thread), then the signals' */
@@ -1985,7 +1985,7 @@ static void *setup_thread( void *arg )
         usleep( 5000 );
     if (__atomic_load_n( &ps4_wineserver_stopped, __ATOMIC_SEQ_CST ))
     {
-        ps4_shell_status( "did not start: wineserver stopped (see /data/WinePS4/wine.log)" );
+        ps4_shell_status( "did not start: wineserver stopped (see /data/WinePS4-X/wine.log)" );
         logf_( "wineps4: wineserver did not start\n" );
         return NULL;
     }
@@ -2210,7 +2210,7 @@ static void add_dll_overrides( const char *dlls, const char *program )
     logf_( "wineps4: process %d: %s: DLL overrides %s (WINEDLLOVERRIDES=%s)\n", (int)getpid(), program, dlls, value );
 }
 
-/* (v01.23) A program's own settings, from the Library's game settings page: /data/WinePS4/profiles/
+/* (v01.23) A program's own settings, from the Library's game settings page: /data/WinePS4-X/profiles/
  * <its file name, lower case>.ini, e.g. gtaiv.exe.ini. Applied as its process starts, before Wine and
  * the hang watch read their switches; the programs it starts inherit them (their environment):
  *   [env]   KEY=VALUE lines put in the environment over the desktop's (KEY= with nothing: removed);
@@ -2420,7 +2420,7 @@ int main( int argc, char **argv )
     ps4_heartbeat_open();  /* (before any program starts: they watch the desktop by it) */
     ps4_kstate_log = kstate_log;
     ps4_dirs_reset();  /* (the processes' shared folder paths: none from the last session) */
-    logf_( "wineps4: WinePS4 v" WINEPS4_VERSION " (Wine 11.0)\n" );
+    logf_( "wineps4: WinePS4-X v" WINEPS4_VERSION " (Wine 11.0)\n" );
     probe_fsgsbase();
     logf_( "wineps4: threads' priorities (256 highest, 767 lowest; the desktop started at %d): the freeze report %d, "
            "audio %d, wineserver %d, the desktop %d, programs %d, launchers' web helpers %d\n", started_priority,

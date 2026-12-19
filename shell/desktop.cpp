@@ -1,4 +1,4 @@
-// WinePS4's desktop (shell.h): a Windows 11-style desktop of its own (no Microsoft artwork) drawn on
+// WinePS4-X's desktop (shell.h): a Windows 11-style desktop of its own (no Microsoft artwork) drawn on
 // the CPU with HENkaku's canvas. Files browses the console and runs programs, Terminal shows what
 // the running program prints, Settings holds the diagnostics switches (env.txt). The taskbar and the
 // Start menu are see-through over a blurred copy of the wallpaper.
@@ -193,9 +193,9 @@ void apply_theme(bool light) {
     TEXT = pick(0xffffff, 0x1a1a1a);
     TEXT2 = pick(0xc8c8c8, 0x5c5c5c);
     TEXT3 = pick(0x8a8a8a, 0x7a7a7a);
-    ACCENT = pick(0x4cc2ff, 0x005fb8);
-    ACCENT_HOT = pick(0x6dd0ff, 0x196ebf);
-    ACCENT_BORDER = pick(0x3aa6e0, 0x004a94);
+    ACCENT = pick(0x45dfc5, 0x087e78);
+    ACCENT_HOT = pick(0x77f0d7, 0x0c9b8c);
+    ACCENT_BORDER = pick(0x27baa6, 0x075e63);
     ACCENT_TEXT = pick(0x000000, 0xffffff);
     WINDOW_BG = pick(0x202020, 0xf3f3f3);
     CONTENT_BG = pick(0x1b1b1b, 0xfafafa);
@@ -231,10 +231,10 @@ void apply_theme(bool light) {
     ICON_HOLE = pick(0x202020, 0xf0f0f0);
 }
 
-const char *const DATA_DIR = "/data/WinePS4";
-const char *const ENV_FILE = "/data/WinePS4/env.txt";
-const char *const RECENT_FILE = "/data/WinePS4/recent.txt";
-const char *const C_DRIVE = "/data/WinePS4/prefix/drive_c";
+const char *const DATA_DIR = "/data/WinePS4-X";
+const char *const ENV_FILE = "/data/WinePS4-X/env.txt";
+const char *const RECENT_FILE = "/data/WinePS4-X/recent.txt";
+const char *const C_DRIVE = "/data/WinePS4-X/prefix/drive_c";
 
 double now_seconds() {
     timespec t{};
@@ -398,7 +398,7 @@ struct Background {
     uint32_t color = 0x0063b1;
 };
 Background background;
-const char *const DESKTOP_FILE = "/data/WinePS4/desktop.ini";
+const char *const DESKTOP_FILE = "/data/WinePS4-X/desktop.ini";
 
 inline uint32_t from_rgb(uint32_t hex) { return ((hex >> 16) & 0xff) | (hex & 0xff00) | ((hex & 0xff) << 16) | 0xff000000u; }
 
@@ -712,13 +712,13 @@ void arc(Canvas &c, float cx, float cy, float r, float from, float to, float t, 
 void draw_icon(Canvas &c, Icon icon, float cx, float cy, float s) {
     const int x = static_cast<int>(cx - s / 2), y = static_cast<int>(cy - s / 2), is = static_cast<int>(s);
     switch (icon) {
-    case Icon::Logo: {  // WinePS4's wine glass
-        const Color glass = rgb(0xe9e6f2), wine = rgb(0xc8334f), wine_top = rgb(0xe0566f);
-        c.fill_round_rect(x + is * 18 / 100, y + is * 4 / 100, is * 64 / 100, is * 52 / 100, is * 22 / 100, glass);
-        c.fill_round_rect(x + is * 22 / 100, y + is * 22 / 100, is * 56 / 100, is * 31 / 100, is * 18 / 100, wine);
-        c.fill_rect(x + is * 22 / 100, y + is * 22 / 100, is * 56 / 100, is * 5 / 100, wine_top);
-        c.fill_rect(x + is * 46 / 100, y + is * 54 / 100, is * 8 / 100, is * 30 / 100, glass);
-        c.fill_round_rect(x + is * 26 / 100, y + is * 84 / 100, is * 48 / 100, is * 10 / 100, is * 5 / 100, glass);
+    case Icon::Logo: {
+        c.fill_round_rect(x + is * 5 / 100, y + is * 5 / 100, is * 90 / 100, is * 90 / 100, is * 22 / 100,
+                          rgb(0x151b34));
+        c.line(x + is * 25 / 100, y + is * 23 / 100, x + is * 75 / 100, y + is * 77 / 100, s * 0.15f,
+               rgb(0x45dfc5));
+        c.line(x + is * 75 / 100, y + is * 23 / 100, x + is * 25 / 100, y + is * 77 / 100, s * 0.15f,
+               rgb(0x9875ff));
         break;
     }
     case Icon::Search:
@@ -982,7 +982,7 @@ struct Entry {
 };
 
 // Deleted files wait here until the Recycle Bin is emptied (as on Windows); see "the Recycle Bin"
-const char *const RECYCLE_DIR = "/data/WinePS4/Recycle Bin";
+const char *const RECYCLE_DIR = "/data/WinePS4-X/Recycle Bin";
 
 // The Windows user's own folders (C:\users\ps4\...), where programs save: browsers' downloads
 std::string user_folder(const char *name) {
@@ -1060,7 +1060,7 @@ std::vector<Entry> find_drives() {
         {"Saved data (/user/home)", "/user/home", Icon::User},
         {"Captures (/user/av_contents)", "/user/av_contents", Icon::Video},
         {"System (/system)", "/system", Icon::Settings},
-        {"WinePS4 (/app0)", "/app0", Icon::Package},
+        {"WinePS4-X (/app0)", "/app0", Icon::Package},
     };
     for (const auto &o : own)
         if (is_dir(o.path))
@@ -1258,7 +1258,7 @@ void env_set(const char *key, const std::string &value) {
         out.push_back(prefix + value);
     write_lines(ENV_FILE, out);
     // (and in the desktop's own environment: programs it starts from now on have it, not only after a
-    // restart of WinePS4; port/ps4_spawn_desk.c gives the live ones to programs other programs start)
+    // restart of WinePS4-X; port/ps4_spawn_desk.c gives the live ones to programs other programs start)
     if (value.empty())
         unsetenv(key);
     else
@@ -1276,7 +1276,7 @@ struct Toggle {
 const Toggle TOGGLES[] = {
     {"Hang report", "Writes where Wine is stuck to hang.log when a program runs for 20 s and more", "WINEPS4_HANG_DUMP", "20", ""},
     {"Wine debug messages", "Exceptions, DLL loading and every stub's message in wine.log (WINEDEBUG=+seh,+loaddll)", "WINEDEBUG", "+seh,+loaddll", ""},
-    {"Memory log", "Every mapping of WinePS4's memory layer in wine.log (slow)", "WINEPS4_VM_LOG", "1", ""},
+    {"Memory log", "Every mapping of WinePS4-X's memory layer in wine.log (slow)", "WINEPS4_VM_LOG", "1", ""},
     {"File read log", "Every 10 s, the files each program asks Wine for most and its reads on them (bytes asked and got, reads at the end of the file) in wine.log; applies to programs started after", "WINEPS4_FILE_READ_LOG", "1", ""},
     {"Budget log", "The PS4's budget for the app (open files, threads, memory) in wine.log, what holds files when they run out", "WINEPS4_FILES_LOG", "", "0"},
     {"Keyboard log", "How the USB keyboard's presses arrive and where they go, in wine.log (never which keys)", "WINEPS4_KEY_LOG", "", "0"},
@@ -1284,7 +1284,7 @@ const Toggle TOGGLES[] = {
     {"Vulkan log", "Programs' swapchains and frames a second (Vulkan, Direct3D through DXVK) in wine.log", "WINEPS4_VULKAN_LOG", "", "0"},
     {"Mouse log", "Every second the mouse moved, in wine.log: where it came from, its counts, the largest in one frame", "WINEPS4_MOUSE_LOG", "1", ""},
     {"Audio log", "Programs' sound streams in wine.log: their formats, and when one ran dry (the program wrote it late)", "WINEPS4_AUDIO_LOG", "", "0"},
-    {"Thread profile", "Every 10 s in wine.log: each program's busiest threads, their CPU time and how often they ran, waited for a core, or slept and on what (the kernel's view, no signals); applies when WinePS4 starts again", "WINEPS4_THREAD_PROFILE", "1", ""},
+    {"Thread profile", "Every 10 s in wine.log: each program's busiest threads, their CPU time and how often they ran, waited for a core, or slept and on what (the kernel's view, no signals); applies when WinePS4-X starts again", "WINEPS4_THREAD_PROFILE", "1", ""},
     {"Code profile", "Every 10 s in wine.log: where each program's busiest threads run (the code they spend their time in: the program's, a DLL's, Wine's), from the kernel's profiling timer; applies to programs started after", "WINEPS4_CODE_PROFILE", "1", ""},
     {"Syscall profile", "Every 10 s in wine.log: the Windows calls each program crossed into Wine's Unix side for most, and how often (each crossing costs a 32-bit program two system calls on the PS4; what the 32-bit fast paths meet themselves isn't counted): what to make faster next; applies to programs started after", "WINEPS4_SYSCALL_PROFILE", "1", ""},
     {"Full-quality sound resampling", "Wine's own filter when DirectSound changes a sound's rate (GTA San Andreas' engines): smoother highs, but it took a whole PS4 core; off: straight interpolation; applies to programs started after", "WINEPS4_SOUND_FIR", "1", ""},
@@ -1292,33 +1292,33 @@ const Toggle TOGGLES[] = {
     {"Freeze report", "When the desktop stands still for 6 s: where each thread of the app is (the kernel's view too), in hang.log", "WINEPS4_FREEZE_REPORT", "", "0"},
     {"Memory guard", "When the memory programs share is nearly gone, restarts a launcher's web window (Steam's) instead of the app standing still", "WINEPS4_MEMORY_GUARD", "", "0"},
     {"Crash trace", "A program that crashes ends at once with where (its module and calls) in wine.log; off: Wine's debugger comes up, two more of the PS4's 7 processes", "WINEPS4_CRASH_TRACE", "", "0"},
-    {"Direct shared memory", "Tries programs' shared memory in the PS4's direct memory, not the 1 GiB all programs share (the PS4 refused it in v00.69); applies when WinePS4 starts again", "WINEPS4_SECTIONS_DIRECT", "1", ""},
+    {"Direct shared memory", "Tries programs' shared memory in the PS4's direct memory, not the 1 GiB all programs share (the PS4 refused it in v00.69); applies when WinePS4-X starts again", "WINEPS4_SECTIONS_DIRECT", "1", ""},
     {"Threads take turns", "Programs' threads get Windows-like time slices (round robin): games' busy waits don't hold a core", "WINEPS4_THREADS_RR", "", "0"},
     {"GPU handover wait", "A GPU program started after another one ended waits 5 s and lets the PS4 finish resetting its compositor before it draws (Worms' game and GTA started twice broke the PS4's GPU)", "WINEPS4_GPU_WAIT", "", "0"},
     {"Frames in shared memory", "A game's frames go to the desktop through memory both map: copied once, not through the socket (five copies of each 8 MiB frame before v01.10); off: through the socket; applies to programs started after", "WINEPS4_FRAMES_SHM", "", "0"},
     {"Full-screen games shown directly", "A full-screen game's frame goes from its memory straight onto the screen (one copy, not three) while nothing of the desktop is over it; off: through its window and the desktop's scene, as before v01.12", "WINEPS4_FRAMES_DIRECT", "", "0"},
     {"Frames sent apart","A game's frames go to the desktop from a thread of their own and it doesn't wait for the desktop (off: in its present, as before v00.85)", "WINEPS4_FRAMES_ASYNC", "", "0"},
-    {"USB mouse read directly", "The USB mouse's own reports (libSceUsbd) instead of the PS4's mouse library; applies when WinePS4 starts again. Closed other than by Power > Exit: plug the mouse in again for the PS4's menus", "WINEPS4_USB_MOUSE", "", "0"},
-    {"Shared code test", "Tests whether programs' processes could share one copy of Windows' DLLs: each program, as it starts, maps the same 8 MiB of code from a file and from shared memory, runs it and says in wine.log what it cost its memory; applies when WinePS4 starts again", "WINEPS4_CODESHARE_PROBE", "1", ""},
-    {"Fast waits", "Windows' events, mutexes and semaphores are kept in shared memory and every program changes and waits on them itself, not through Wine's server (as Proton's ntsync); off: every wait goes through wineserver, as before v01.09; applies when WinePS4 starts again", "WINEPS4_FAST_SYNC", "", "0"},
+    {"USB mouse read directly", "The USB mouse's own reports (libSceUsbd) instead of the PS4's mouse library; applies when WinePS4-X starts again. Closed other than by Power > Exit: plug the mouse in again for the PS4's menus", "WINEPS4_USB_MOUSE", "", "0"},
+    {"Shared code test", "Tests whether programs' processes could share one copy of Windows' DLLs: each program, as it starts, maps the same 8 MiB of code from a file and from shared memory, runs it and says in wine.log what it cost its memory; applies when WinePS4-X starts again", "WINEPS4_CODESHARE_PROBE", "1", ""},
+    {"Fast waits", "Windows' events, mutexes and semaphores are kept in shared memory and every program changes and waits on them itself, not through Wine's server (as Proton's ntsync); off: every wait goes through wineserver, as before v01.09; applies when WinePS4-X starts again", "WINEPS4_FAST_SYNC", "", "0"},
     {"Fast waits for 32-bit programs", "A 32-bit program's (GTA IV's) waits, SetEvent and ReleaseMutex that need no sleeping are done in wow64.dll itself, with no crossing into Wine's Unix side (two kernel calls each); off: every one crosses, as before v01.14; applies to programs started after", "WINEPS4_FAST_SYNC_32", "", "0"},
     {"Fast timer for 32-bit programs", "A 32-bit program's QueryPerformanceCounter is read from the CPU's clock in wow64.dll, with no crossing into Wine's Unix side (GTA IV reads it thousands of times a second); off: every read crosses, as before v01.17; needs Fast waits for 32-bit programs; applies to programs started after", "WINEPS4_FAST_QPC", "", "0"},
     {"Fast yields for 32-bit programs", "A 32-bit program's Sleep(0) and SwitchToThread go straight to the kernel from wow64.dll, with no crossing; off: as before v01.17; needs Fast waits for 32-bit programs; applies to programs started after", "WINEPS4_FAST_YIELD", "", "0"},
-    {"Fast waits: block signals","The older, slower way for fast waits' lock: every lock and unlock blocks the thread's signals (two system calls more each), as v01.09-v01.12; off: Wine's signals that come meanwhile wait until the unlock; applies when WinePS4 starts again", "WINEPS4_SYNC_SIGMASK", "1", ""},
+    {"Fast waits: block signals","The older, slower way for fast waits' lock: every lock and unlock blocks the thread's signals (two system calls more each), as v01.09-v01.12; off: Wine's signals that come meanwhile wait until the unlock; applies when WinePS4-X starts again", "WINEPS4_SYNC_SIGMASK", "1", ""},
     {"Vulkan call batching","A 32-bit program's drawing calls (DXVK's Direct3D 9-11) go to the GPU's driver in batches, not one crossing each: each crossing costs a 32-bit program two system calls on the PS4; off: one by one, as before v01.06; applies to programs started after", "WINEPS4_VK_BATCH", "", "0"},
     {"Vulkan batch log", "Every 10 s in wine.log: how many of a 32-bit program's Vulkan calls went in batches, how many batches, and which calls sent them", "WINEPS4_VK_BATCH_LOG", "1", ""},
-    {"Server request profile", "Every 10 s in wine.log: how many requests Wine's server (wineserver) handled, how much of a core they took, which requests took the most, how many waits had to wait, and which processes asked; applies when WinePS4 starts again", "WINEPS4_SERVER_PROFILE", "1", ""},
+    {"Server request profile", "Every 10 s in wine.log: how many requests Wine's server (wineserver) handled, how much of a core they took, which requests took the most, how many waits had to wait, and which processes asked; applies when WinePS4-X starts again", "WINEPS4_SERVER_PROFILE", "1", ""},
     {"32-bit call test","Measures what a 32-bit program's call into Wine costs (DXVK makes thousands a frame) and whether the PS4 allows the cheaper way Linux uses (an LDT selector), in wine.log as each program starts", "WINEPS4_CALL_PROBE", "1", ""},
-    {"Starvation guard","A thread left without a core for a second is raised for a moment; applies when WinePS4 starts again", "WINEPS4_GUARD", "", "0"},
-    {"C: drive check","At every start, the C: drive is checked for the Windows files every start needs; when some are missing (deleted over FTP, or lost when the console was switched off), the missing ones are put back from WinePS4's package and nothing you changed is replaced; off: as before v01.32; applies when WinePS4 starts again", "WINEPS4_PREFIX_REPAIR", "", "0"},
+    {"Starvation guard","A thread left without a core for a second is raised for a moment; applies when WinePS4-X starts again", "WINEPS4_GUARD", "", "0"},
+    {"C: drive check","At every start, the C: drive is checked for the Windows files every start needs; when some are missing (deleted over FTP, or lost when the console was switched off), the missing ones are put back from WinePS4-X's package and nothing you changed is replaced; off: as before v01.32; applies when WinePS4-X starts again", "WINEPS4_PREFIX_REPAIR", "", "0"},
     {"GTA IV video memory","GTA IV gets 2048 MB of video memory, not 512 MB: in its process Wine's Windows graphics say 128 MB of video memory, so the game reads the shared memory (as DXVK's own GTA IV rule), and the machine is said to have 4096 MB, half of which that is; off: 512 MB, as before v01.34; applies when GTA IV starts again", "WINEPS4_GTA4_VRAM", "", "0"},
     {"Programs see the PS4's memory","Windows programs are told the machine has the app's memory (about 5 GB), not the 636 MB the PS4's system gives (less than they were told is free: games checking for 1-2 GB of RAM took it); Chromium programs (Steam's web helper) keep 636 MB; off: 636 MB for all, as before v01.36; applies to programs started after", "WINEPS4_REAL_RAM", "", "0"},
-    {"Server waits with kqueue","Wine's server (wineserver) is woken with only the descriptors that are ready (the kernel's kqueue), not by checking every open one each time; off: poll() over all of them, as before v01.20; applies when WinePS4 starts again", "WINEPS4_SERVER_KQUEUE", "", "0"},
-    {"Folder change watching","A program that waits for changes in a folder (launchers, Java's watch service, editors) is told of them: the PS4 has no inotify, so watched folders are listed again every 25 ms to 2 s and compared; off: such a wait never ends, as before v01.20; applies when WinePS4 starts again", "WINEPS4_DIR_POLL", "", "0"},
+    {"Server waits with kqueue","Wine's server (wineserver) is woken with only the descriptors that are ready (the kernel's kqueue), not by checking every open one each time; off: poll() over all of them, as before v01.20; applies when WinePS4-X starts again", "WINEPS4_SERVER_KQUEUE", "", "0"},
+    {"Folder change watching","A program that waits for changes in a folder (launchers, Java's watch service, editors) is told of them: the PS4 has no inotify, so watched folders are listed again every 25 ms to 2 s and compared; off: such a wait never ends, as before v01.20; applies when WinePS4-X starts again", "WINEPS4_DIR_POLL", "", "0"},
     {"Heap: delay frees", "For a game that crashes using memory it has just freed: each freed heap block is held back for a while before it can be handed out again (Proton's WINE_HEAP_DELAY_FREE); costs some memory; best set for one game on its own settings page; applies to programs started after", "WINE_HEAP_DELAY_FREE", "1", ""},
     {"Heap: zero new memory", "For a game that crashes or glitches reading memory it never set: every heap block it gets is zeroed, as Windows' fresh pages often are (Proton's WINE_HEAP_ZERO_MEMORY); a little slower; best set for one game; applies to programs started after", "WINE_HEAP_ZERO_MEMORY", "1", ""},
     {"Heap: high addresses first", "For a game that crashes when its heap sits low in memory: the heap takes address space from the top down (Proton's WINE_HEAP_TOP_DOWN); best set for one game; applies to programs started after", "WINE_HEAP_TOP_DOWN", "1", ""},
-    {"Hot files kept open","A file a program reads again and again (a game's archive read a little at a time) stays open in the program, up to 32 such files, so it no longer asks Wine's server for the file before every read; they count in the PS4's open-file budget like any other; off: every read asks, as before v01.25; applies when WinePS4 starts again", "WINEPS4_HOT_FILES", "", "0"},
+    {"Hot files kept open","A file a program reads again and again (a game's archive read a little at a time) stays open in the program, up to 32 such files, so it no longer asks Wine's server for the file before every read; they count in the PS4's open-file budget like any other; off: every read asks, as before v01.25; applies when WinePS4-X starts again", "WINEPS4_HOT_FILES", "", "0"},
     {"TLS log", "Each HTTPS connection a program makes through Windows' own TLS (WinHTTP, WinINet, Schannel) in wine.log: the program, the server, the protocol and cipher, or why it failed; applies to programs started after", "WINEPS4_TLS_LOG", "", "0"},
     {"Video playback", "Games' videos and cutscenes (Media Foundation, DirectShow, Windows Media: MP4, WMV, AVI, MPEG) decoded with FFmpeg; off: no picture or sound in them, as before v01.24; applies to programs started after", "WINEPS4_MEDIA", "", "0"},
     {"Video log", "Each video a program opens in wine.log: its streams and formats, the decoders it uses and the frames they gave, and why one failed; applies to programs started after", "WINEPS4_MEDIA_LOG", "1", ""},
@@ -2768,7 +2768,7 @@ void go_to_address(Window &w, const std::string &typed) {
         navigate(w, folder_of(path));
         refresh(w, path);
     } else {
-        show_message("Files", "WinePS4 can't find '" + typed + "'. Check the spelling and try again.");
+        show_message("Files", "WinePS4-X can't find '" + typed + "'. Check the spelling and try again.");
     }
 }
 
@@ -3141,7 +3141,7 @@ void open_menu(const std::string &target, float px, float py) {
             items.push_back({"Settings", "settings"});
             items.push_back({"Task Manager", "taskmgr"});
             sep();
-            items.push_back({"Restart WinePS4", "restart"});
+            items.push_back({"Restart WinePS4-X", "restart"});
             items.push_back({"Exit to the PS4 menu", "exit"});
         } else {
             const char *kinds[] = {"files", "terminal", "settings"};
@@ -3496,7 +3496,7 @@ std::string desktop_icon_folder(int i) {
     }
 }
 
-// Steam: the client once it is installed, else its installer, put in WinePS4's folder
+// Steam: the client once it is installed, else its installer, put in WinePS4-X's folder
 void start_steam() {
     const std::string folder = std::string(C_DRIVE) + "/Program Files (x86)/Steam/";
     for (const char *name : {"steam.exe", "Steam.exe"})
@@ -3507,7 +3507,7 @@ void start_steam() {
     if (is_file(std::string(DATA_DIR) + "/SteamSetup.exe"))
         run_program(std::string(DATA_DIR) + "/SteamSetup.exe");
     else
-        show_message("Steam", "Put SteamSetup.exe (from store.steampowered.com) in /data/WinePS4 to install Steam.");
+        show_message("Steam", "Put SteamSetup.exe (from store.steampowered.com) in /data/WinePS4-X to install Steam.");
 }
 
 void start_action(int action) {
@@ -3565,7 +3565,7 @@ constexpr int LIB_COLS = 6, LIB_TILE_W = 220, LIB_TILE_H = 330, LIB_GAP = 44, LI
               LIB_HINTS_H = 64, LIB_ROWS_SHOWN = 2;
 constexpr int LIB_LEFT = (W - (LIB_COLS * LIB_TILE_W + (LIB_COLS - 1) * LIB_GAP)) / 2;
 const Color LIB_TEXT = rgb(0xffffff), LIB_TEXT2 = rgb(0xb4bccb), LIB_TEXT3 = rgb(0x7a8394), LIB_BOTTOM = rgb(0x06080c),
-            LIB_ACCENT = rgb(0x4cc2ff);
+            LIB_ACCENT = rgb(0x45dfc5);
 
 std::string resolve_windows_path(const std::string &path) { return existing_path(console_path(path)); }
 
@@ -3664,7 +3664,7 @@ bool nosteam_on() { return env_get("WINEPS4_NOSTEAM") != "0" && nosteam_availabl
 bool library_start_nosteam(const LibraryItem &it) {
     if (!nosteam_on()) {
         show_message("Start without Steam", nosteam_available() ? "Start without Steam is off: Settings > Apps > Steam games without Steam."
-                                                                : "This WinePS4 package has no gbe_fork (/app0/wine/gbe).");
+                                                                : "This WinePS4-X package has no gbe_fork (/app0/wine/gbe).");
         return false;
     }
     if (!ps4_wine_ready()) {
@@ -3923,7 +3923,7 @@ struct PageRow {
 };
 
 // Settings > Diagnostics' switches that act in a program's own process (the rest are the desktop's, or
-// apply when WinePS4 starts again)
+// apply when WinePS4-X starts again)
 const char *const PAGE_TOGGLES[] = {"WINEPS4_REAL_RAM", "WINEPS4_SYSCALL_PROFILE", "WINEPS4_HANG_DUMP", "WINEDEBUG", "WINEPS4_VM_LOG", "WINEPS4_FILE_READ_LOG", "WINEPS4_SOCKET_LOG",
                                     "WINEPS4_VULKAN_LOG", "WINEPS4_AUDIO_LOG", "WINEPS4_CODE_PROFILE", "WINEPS4_SOUND_FIR",
                                     "WINEPS4_CRASH_TRACE", "WINEPS4_THREADS_RR", "WINEPS4_GPU_WAIT", "WINEPS4_FRAMES_SHM",
@@ -5013,7 +5013,7 @@ Rect stick_button(const Window &w, int i) { return slider_button(stick_card(w), 
 // (the controller card's programs chosen with L1+L2+R1+R2: a row each, with Forget)
 Rect pad_program_row(const Window &w, int i) { const Rect c = controller_card(w); return Rect{c.x + 22, c.y + 250 + i * 40, c.w - 44, 36}; }
 Rect pad_program_forget(const Window &w, int i) { const Rect r = pad_program_row(w, i); return Rect{r.x + r.w - 110, r.y + 2, 106, 32}; }
-// System: the screen's area, removing WinePS4's files
+// System: the screen's area, removing WinePS4-X's files
 Rect display_card(const Window &w) { return card_at(w, 376, 84); }
 Rect start_card(const Window &w) { return card_at(w, 470, 84); }  // (v01.19) the Start screen: Desktop or Library
 Rect remove_card(const Window &w) { return card_at(w, 564, 84); }
@@ -6998,8 +6998,8 @@ void settings_click(Window &w, const std::string &part) {
     } else if (part.rfind("startscreen", 0) == 0) {
         lib.start = number_after(part, "startscreen") == 1;
         save_desktop();
-        toast = Toast{lib.start ? "WinePS4 starts in the Library (Start > Library, the desktop's Library icon open it too)"
-                                : "WinePS4 starts on the desktop", now_seconds() + 4};
+        toast = Toast{lib.start ? "WinePS4-X starts in the Library (Start > Library, the desktop's Library icon open it too)"
+                                : "WinePS4-X starts on the desktop", now_seconds() + 4};
     } else if (part.rfind("area", 0) == 0) {
         static const int AREAS[] = {0, 100, 95, 90, 85};
         const int i = std::clamp(number_after(part, "area"), 0, 4);
@@ -7012,10 +7012,10 @@ void settings_click(Window &w, const std::string &part) {
         dialog = Dialog{};
         dialog.open = true;
         dialog.kind = DialogKind::RemoveAll;
-        dialog.title = "Remove WinePS4's files?";
-        dialog.text = "All of /data/WinePS4 is deleted for good: the C: drive,\n"
+        dialog.title = "Remove WinePS4-X's files?";
+        dialog.text = "All of /data/WinePS4-X is deleted for good: the C: drive,\n"
                       "installed programs and games, Steam, settings and logs.\n"
-                      "WinePS4 closes; its next start sets Windows up again.\n"
+                      "WinePS4-X closes; its next start sets Windows up again.\n"
                       "(Not over FTP: the Z: drive in it links to the whole PS4.)";
     } else if (part == "nosteam") {
         if (!nosteam_available()) {
@@ -7044,7 +7044,7 @@ void settings_click(Window &w, const std::string &part) {
                           : part == "rules"  ? "WINEPS4_PROCESS_RULES"
                                              : "WINEPS4_OUTSIDE";
         env_set(key, env_get(key) != "0" ? "0" : "");
-        toast = Toast{"Applies the next time WinePS4 starts", now_seconds() + 3};
+        toast = Toast{"Applies the next time WinePS4-X starts", now_seconds() + 3};
     } else if (part == "dxvk") {
         env_set("WINEPS4_DXVK", env_get("WINEPS4_DXVK") != "0" ? "0" : "");
         toast = Toast{"Applies the next time a program starts", now_seconds() + 3};
@@ -7076,7 +7076,7 @@ int tm_rows_top(const Window &w) { return w.y + TITLE_H + 112; }
 struct TmRow {
     std::string section;      // a section's title row ("" for a process)
     const ProcessView *view = nullptr;
-    bool desktop = false;     // WinePS4's own process (the desktop and wineserver)
+    bool desktop = false;     // WinePS4-X's own process (the desktop and wineserver)
 };
 std::vector<TmRow> tm_rows() {
     std::vector<TmRow> rows;
@@ -7091,7 +7091,7 @@ std::vector<TmRow> tm_rows() {
             if (v.windows_own == own)
                 rows.push_back({std::string(), &v});
     }
-    rows.push_back({"WinePS4 (1)"});
+    rows.push_back({"WinePS4-X (1)"});
     rows.push_back({std::string(), nullptr, true});
     return rows;
 }
@@ -7128,7 +7128,7 @@ void taskmgr_click(Window &w, const std::string &part) {
     }
 }
 
-// Settings > System > Remove WinePS4's files (#10, #11): every program ended, then /data/WinePS4 deleted
+// Settings > System > Remove WinePS4-X's files (#10, #11): every program ended, then /data/WinePS4-X deleted
 // without following its links (prefix/dosdevices/z: is the PS4's root: an FTP client that follows it
 // deletes elsewhere, or never ends), then the app closes. (The wineserver's open files go with it.)
 int remove_tree(const std::string &path) {
@@ -7158,9 +7158,9 @@ int remove_tree(const std::string &path) {
 }
 
 void remove_all_and_exit() {
-    ps4_boot_trace("shell: removing /data/WinePS4, then exit");
+    ps4_boot_trace("shell: removing /data/WinePS4-X, then exit");
     ps4_end_programs();
-    remove_tree("/data/WinePS4");  // (nothing written there after this: a log would make the folder again)
+    remove_tree("/data/WinePS4-X");  // (nothing written there after this: a log would make the folder again)
     exit(0);
 }
 
@@ -7224,8 +7224,8 @@ void click(const std::string &key, bool twice, float px, float py) {
             ps4_end_programs();
             const int r = sceSystemServiceLoadExec("/app0/eboot.bin", nullptr);
             char text[120];
-            std::snprintf(text, sizeof text, "WinePS4 could not restart itself (%08x).", static_cast<unsigned>(r));
-            show_message("Restart WinePS4", text);
+            std::snprintf(text, sizeof text, "WinePS4-X could not restart itself (%08x).", static_cast<unsigned>(r));
+            show_message("Restart WinePS4-X", text);
         } else {
             ps4_boot_trace("shell: exit to the PS4 menu");
             ps4_end_programs();
@@ -7871,7 +7871,7 @@ void draw_settings(Canvas &c, Window &w) {
     c.fill_rect(w.x + 1, w.y + TITLE_H, SET_NAV_W, w.h - TITLE_H - 1, WINDOW_BG);
     draw_icon(c, Icon::User, w.x + 40, w.y + TITLE_H + 34, 36);
     c.text(w.x + 70, w.y + TITLE_H + 32, "PS4 user", 16, TEXT, Weight::Bold);
-    c.text(w.x + 70, w.y + TITLE_H + 52, "WinePS4 " WINEPS4_VERSION, 13, TEXT3);
+    c.text(w.x + 70, w.y + TITLE_H + 52, "WinePS4-X " WINEPS4_VERSION, 13, TEXT3);
     const Icon page_icons[] = {Icon::Computer, Icon::Keyboard, Icon::Brush, Icon::Apps, Icon::Settings};
     for (int i = 0; i < static_cast<int>(std::size(SETTINGS_PAGES)); i++) {
         const Rect r = settings_page_rect(w, i);
@@ -7942,8 +7942,8 @@ void draw_settings(Canvas &c, Window &w) {
         const int n = static_cast<int>(std::size(TOGGLES));
         const int cw = (a.w - 20 * (TOGGLE_COLUMNS - 1)) / TOGGLE_COLUMNS, text_w = cw - 44;
         const int top = a.y + 64, bottom = a.y + a.h;
-        const char *const note = "The switches go to /data/WinePS4/env.txt and apply the next time a program starts. "
-                                 "Logs: /data/WinePS4/wine.log, crash.log, hang.log.";
+        const char *const note = "The switches go to /data/WinePS4-X/env.txt and apply the next time a program starts. "
+                                 "Logs: /data/WinePS4-X/wine.log, crash.log, hang.log.";
         {  // (v01.36) every profiler and log that runs while programs do, off with one press
             const Rect br = diag_off_rect(w);
             panel(c, br.x, br.y, br.w, br.h, 5, hover == id + "diagoff" ? BUTTON_HOT : BUTTON, BUTTON_BORDER);
@@ -8018,7 +8018,7 @@ std::string gib_text(double bytes) {
     return text;
 }
 
-// System: this console as Windows sees it, its memory and storage, and WinePS4
+// System: this console as Windows sees it, its memory and storage, and WinePS4-X
 void draw_system_page(Canvas &c, const Window &w) {
     const Rect a = settings_area(w);
     const char *name = std::getenv("WINEPS4_HOSTNAME");
@@ -8055,19 +8055,19 @@ void draw_system_page(Canvas &c, const Window &w) {
     const char *const areas[] = {"PS4's", "100%", "95%", "90%", "85%"};
     const int area_choice = display_area_auto ? 0 : display_area >= 100 ? 1 : display_area >= 95 ? 2 : display_area >= 90 ? 3 : 4;
     draw_segments(c, r, areas, 5, 96, area_choice, id + "area");
-    // (v01.19) what WinePS4 shows when it starts
+    // (v01.19) what WinePS4-X shows when it starts
     r = start_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
     c.text(r.x + 22, r.y + 32, "Start screen", 16, TEXT);
-    c.text(r.x + 22, r.y + 56, "What WinePS4 shows when it starts: this desktop, or the Library of your games", 14, TEXT3,
+    c.text(r.x + 22, r.y + 56, "What WinePS4-X shows when it starts: this desktop, or the Library of your games", 14, TEXT3,
            Weight::Regular, r.w - 340);
     const char *const starts[] = {"Desktop", "Library"};
     draw_segments(c, r, starts, 2, 130, lib.start ? 1 : 0, id + "startscreen");
-    // removing WinePS4's files (#10, #11)
+    // removing WinePS4-X's files (#10, #11)
     r = remove_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
-    c.text(r.x + 22, r.y + 32, "Remove WinePS4's files", 16, TEXT);
-    c.text(r.x + 22, r.y + 56, "Deletes /data/WinePS4 (the C: drive, programs, settings) before you delete the app", 14, TEXT3,
+    c.text(r.x + 22, r.y + 32, "Remove WinePS4-X's files", 16, TEXT);
+    c.text(r.x + 22, r.y + 56, "Deletes /data/WinePS4-X (the C: drive, programs, settings) before you delete the app", 14, TEXT3,
            Weight::Regular, r.w - 240);
     const Rect rb = remove_button(w);
     panel(c, rb.x, rb.y, rb.w, rb.h, 5, hover == id + "removeall" ? rgb(0xe0453a) : CLOSE_RED, rgb(0xa32317));
@@ -8094,10 +8094,10 @@ void draw_system_page(Canvas &c, const Window &w) {
     }
     int y = a.y + 772;
     const char *const lines[] = {
-        "WinePS4 " WINEPS4_VERSION ": Windows programs on the PS4. Wine 11.0 (64-bit and 32-bit), wineserver in the app,",
+        "WinePS4-X " WINEPS4_VERSION ": Windows programs on the PS4. Wine 11.0 (64-bit and 32-bit), wineserver in the app,",
         "each program a process of its own, Windows' memory in the PS4's direct memory.",
         "Wine (LGPL 2.1), FFmpeg (LGPL 2.1), stb (public domain), Roboto (SIL OFL), Mozilla's root certificates (MPL 2.0).",
-        "Data: /data/WinePS4 (the Windows C: drive is /data/WinePS4/prefix/drive_c).",
+        "Data: /data/WinePS4-X (the Windows C: drive is /data/WinePS4-X/prefix/drive_c).",
     };
     for (const char *line : lines) {
         c.text(a.x, y, line, 14, TEXT3, Weight::Regular, a.w);
@@ -8232,7 +8232,7 @@ void draw_apps_page(Canvas &c, const Window &w) {
     draw_icon(c, Icon::Program, orr.x + 34, orr.y + orr.h / 2.f, 26);
     c.text(orr.x + 66, orr.y + 34, "More than 7 processes (test)", 16, TEXT);
     c.text(orr.x + 66, orr.y + 58, "Windows' services and helpers run outside the PS4's 7, which stay for programs and games. "
-                                   "Close WinePS4 with Power > Exit", 13, TEXT3, Weight::Regular, orr.w - 180);
+                                   "Close WinePS4-X with Power > Exit", 13, TEXT3, Weight::Regular, orr.w - 180);
     draw_switch(c, orr, env_get("WINEPS4_OUTSIDE") != "0");
     // Direct3D 8-11 through DXVK on the PS4's GPU (Vulkan, RADV), else Wine's own (which has no GPU here)
     const Rect dr = dxvk_card(w);
@@ -8549,7 +8549,7 @@ void draw_start_menu(Canvas &c) {
     if (popup == Popup::Power) {
         const Rect a = power_item(0);
         panel(c, a.x - 4, a.y - 4, a.w + 8, 2 * 52 + 4, 8, POPUP_BG, POPUP_BORDER);
-        const char *labels[] = {"Restart WinePS4", "Exit to the PS4 menu"};
+        const char *labels[] = {"Restart WinePS4-X", "Exit to the PS4 menu"};
         for (int i = 0; i < 2; i++) {
             const Rect r = power_item(i);
             if (hover == "power:" + std::to_string(i))
@@ -9140,7 +9140,7 @@ void game_keys(const Input &in, float dt) {
 // The controller's buttons for it (Settings > System > Quick menu; the touch pad + L1 + R1) open it over
 // whatever is in front, a game too, and close it again. Quit the game in front (asked to close, ended if
 // it still runs 6 s later), give the controller to it or back to the pointer, type into it with the PS4's
-// keyboard, the Library, restart WinePS4 or exit to the PS4's menu. The game keeps running under it.
+// keyboard, the Library, restart WinePS4-X or exit to the PS4's menu. The game keeps running under it.
 struct QuickItem {
     std::string label, hint, action;
     bool enabled = true;
@@ -9163,10 +9163,10 @@ std::vector<QuickItem> quick_items() {
     items.push_back({"Type into " + who, "The PS4's keyboard; what you type goes to it", "keyboard", qmenu.pid != 0});
     items.push_back({"Library", qmenu.pid ? "Your games; " + who + " keeps running behind it" : "Your games",
                      "library", !lib.shown});
-    items.push_back({qmenu.confirm == "restart" ? "Restart WinePS4? Cross again" : "Restart WinePS4",
-                     "Ends every program, then starts WinePS4 again", "restart"});
+    items.push_back({qmenu.confirm == "restart" ? "Restart WinePS4-X? Cross again" : "Restart WinePS4-X",
+                     "Ends every program, then starts WinePS4-X again", "restart"});
     items.push_back({qmenu.confirm == "exit" ? "Exit to the PS4 menu? Cross again" : "Exit to the PS4 menu",
-                     "Ends every program and WinePS4", "exit"});
+                     "Ends every program and WinePS4-X", "exit"});
     return items;
 }
 
@@ -9240,9 +9240,9 @@ void quick_pick(const QuickItem &it, double t) {
         ps4_end_programs();
         const int r = sceSystemServiceLoadExec("/app0/eboot.bin", nullptr);
         char text[120];
-        std::snprintf(text, sizeof text, "WinePS4 could not restart itself (%08x).", static_cast<unsigned>(r));
+        std::snprintf(text, sizeof text, "WinePS4-X could not restart itself (%08x).", static_cast<unsigned>(r));
         close_quick();
-        show_message("Restart WinePS4", text);
+        show_message("Restart WinePS4-X", text);
     } else if (a == "exit") {
         ps4_boot_trace("shell: exit to the PS4 menu (the quick menu)");
         ps4_end_programs();

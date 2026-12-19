@@ -1,6 +1,6 @@
 // WinePS4's Library (library.h): its list and its covers. Nothing here goes to the internet: the
 // covers are Steam's own (the pictures its client keeps for its library, appcache/librarycache), ones
-// the user puts in /data/WinePS4/covers or next to a program, else the program's icon on a tile.
+// the user puts in /data/WinePS4-X/covers or next to a program, else the program's icon on a tile.
 #include "library.h"
 
 #include <algorithm>
@@ -27,13 +27,13 @@
 
 namespace shell {
 
-const char *const LIBRARY_COVERS = "/data/WinePS4/covers";
+const char *const LIBRARY_COVERS = "/data/WinePS4-X/covers";
 
 namespace {
 
-const char *const LIBRARY_FILE = "/data/WinePS4/library.txt";
-const char *const RECENT = "/data/WinePS4/recent.txt";
-const char *const DRIVE_C = "/data/WinePS4/prefix/drive_c";
+const char *const LIBRARY_FILE = "/data/WinePS4-X/library.txt";
+const char *const RECENT = "/data/WinePS4-X/recent.txt";
+const char *const DRIVE_C = "/data/WinePS4-X/prefix/drive_c";
 
 std::string lower(std::string s) {
     for (char &c : s)
@@ -232,7 +232,7 @@ std::string program_title(const std::string &path) {
     }
     if (title.empty() && !ends_with(name, ".lnk") && !ends_with(name, ".url")) {
         const std::string folder = folder_of(path);
-        if (folder != DRIVE_C && folder != "/data/WinePS4" && !generic_folder(base_name(folder)))
+        if (folder != DRIVE_C && folder != "/data/WinePS4-X" && !generic_folder(base_name(folder)))
             title = base_name(folder);
     }
     if (title.empty())
@@ -261,7 +261,7 @@ std::string file_safe(std::string s) {
     return out;
 }
 
-// The user's own cover for it: in /data/WinePS4/covers by any of its names, or next to its program
+// The user's own cover for it: in /data/WinePS4-X/covers by any of its names, or next to its program
 std::string custom_cover(const std::vector<std::string> &names, const std::string &folder) {
     for (const std::string &n : names) {
         if (n.empty())

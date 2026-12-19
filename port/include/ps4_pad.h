@@ -14,7 +14,7 @@
 
 #include <stdint.h>
 
-#define PS4_PAD_SOCKET "/data/WinePS4/.pad"
+#define PS4_PAD_SOCKET "/data/WinePS4-X/.pad"
 #define PS4_PAD_COUNT  4
 
 enum ps4_pad_msg

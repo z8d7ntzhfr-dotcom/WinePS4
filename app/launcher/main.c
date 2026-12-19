@@ -1,4 +1,4 @@
-/* WinePS4's eboot.bin: starts the app proper, /app0/wineps4.bin.
+/* WinePS4-X's eboot.bin: starts the app proper, /app0/wineps4.bin.
  *
  * The PS4 maps every eboot like this one (ET_SCE_DYNEXEC, what create-fself writes) at 0x400000,
  * where 32-bit Windows programs without relocations must load. wineps4.bin is an ET_SCE_EXEC image
@@ -17,8 +17,8 @@ int main( void )
     FILE *f;
 
     /* still here: it did not start */
-    mkdir( "/data/WinePS4", 0777 );
-    if ((f = fopen( "/data/WinePS4/launcher.log", "a" )))
+    mkdir( "/data/WinePS4-X", 0777 );
+    if ((f = fopen( "/data/WinePS4-X/launcher.log", "a" )))
     {
         fprintf( f, "launcher: /app0/wineps4.bin did not start (%08x)\n", (unsigned int)r );
         fclose( f );

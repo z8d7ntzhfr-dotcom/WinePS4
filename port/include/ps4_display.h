@@ -14,7 +14,7 @@
 
 #include <stdint.h>
 
-#define PS4_DISPLAY_SOCKET "/data/WinePS4/.display"
+#define PS4_DISPLAY_SOCKET "/data/WinePS4-X/.display"
 #define PS4_DISPLAY_WIDTH  1920
 #define PS4_DISPLAY_HEIGHT 1080
 

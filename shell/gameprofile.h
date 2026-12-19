@@ -1,5 +1,5 @@
 // WinePS4's per-game settings (v01.23): a small profile for each program, by its file name, in
-// /data/WinePS4/profiles/<name, lower case>.ini (gtaiv.exe.ini). The Library's game settings page writes
+// /data/WinePS4-X/profiles/<name, lower case>.ini (gtaiv.exe.ini). The Library's game settings page writes
 // it; the program's process reads it as it starts (port/ps4_main.c program_profile):
 //   [env]   KEY=VALUE environment variables over the desktop's ones (KEY= alone: taken away)
 //   [dxvk]  dxvk.conf lines, given to DXVK as DXVK_CONFIG
@@ -14,7 +14,7 @@
 
 namespace shell {
 
-extern const char *const PROFILES_DIR;  // /data/WinePS4/profiles
+extern const char *const PROFILES_DIR;  // /data/WinePS4-X/profiles
 
 struct GameProfile {
     std::string name;                                       // the program's file name, lower case (gtaiv.exe)

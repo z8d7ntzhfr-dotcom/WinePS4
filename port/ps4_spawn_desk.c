@@ -2,7 +2,7 @@
  *
  * A process Wine starts (CreateProcess: ntdll's spawn_process) is not forked by the program that
  * asks for it: the program sends the command line, the environment and its descriptors (standard
- * input and output, the wineserver socket) to the desktop over /data/WinePS4/.spawn, and the
+ * input and output, the wineserver socket) to the desktop over /data/WinePS4-X/.spawn, and the
  * desktop has the PS4 start it as a local process of the app (below) and answers with its pid.
  * Started by the program, a process was left without a parent when that program ended first
  * (explorer.exe after window.exe, winemenubuilder after wineboot).
@@ -24,7 +24,7 @@
 #include "../shell/shell.h"
 #include "include/ps4_line.h"
 
-#define SPAWN_SOCKET "/data/WinePS4/.spawn"
+#define SPAWN_SOCKET "/data/WinePS4-X/.spawn"
 #define SPAWN_MAGIC  0x50533457  /* "W4SP" */
 #define SPAWN_MAX    (1 << 20)   /* the strings, at most */
 

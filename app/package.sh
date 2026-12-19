@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Package WinePS4: the eboot (app/build.sh), the host build's Windows DLLs and data, the prefix made
-# by the host build (scripts/make-prefix.sh) and the test programs, as out/WinePS4-vXX.YY.pkg
-# (title WINE00002). Run in WSL.
+# Package WinePS4-X: the eboot (app/build.sh), the host build's Windows DLLs and data, the prefix made
+# by the host build (scripts/make-prefix.sh) and the test programs, as out/WinePS4-X-vXX.YY.pkg
+# (title WPSX00001). Run in WSL.
 #   WINEPS4_VERSION=00.01 app/package.sh
 #
 # /app0/eboot.bin                      the launcher: starts /app0/wineps4.bin, the app (linked at
@@ -21,7 +21,7 @@
 #                                      syswow64's copies of the DLLs above (system32-from-lib.txt lists
 #                                      them as system32/<name> and syswow64/<name> with a checksum: the
 #                                      console copies those that changed into its prefix at each start)
-# /app0/wine/hello.exe                 the test program run when /data/WinePS4/run.txt is absent
+# /app0/wine/hello.exe                 the test program run when /data/WinePS4-X/run.txt is absent
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
@@ -128,7 +128,7 @@ cp "$ROOT/tests/hello32.exe" "$STAGE/wine/hello32.exe"   # the 32-bit test (WoW6
 cp "$ROOT/tests/window.exe" "$STAGE/wine/window.exe"     # the window test (wineps4.drv)
 cp "$ROOT/tests/https-test.exe" "$ROOT/tests/https-test32.exe" "$STAGE/wine/"  # the HTTPS test (Schannel, v01.21)
 cp "$ROOT/tests/mediatest.exe" "$ROOT/tests/mediatest32.exe" "$STAGE/wine/"    # the video test (winegstreamer, v01.24)
-# the .NET, XNA and browser tests (tests/dotnet/build.sh, tests/build.sh), in Files > This PS4 > WinePS4 (/app0) > tests
+# the .NET, XNA and browser tests (tests/dotnet/build.sh, tests/build.sh), in Files > This PS4 > WinePS4-X (/app0) > tests
 mkdir -p "$STAGE/tests"
 cp "$ROOT"/tests/dotnet/*.exe "$ROOT/tests/dotnet/README.txt" "$ROOT/tests/browser.exe" "$STAGE/tests/"
 # the video test's videos (never in git: scripts/make-test-media.sh makes them from a clip); the test says
@@ -146,10 +146,10 @@ mkdir -p "$STAGE/wallpapers"
 cp "$ROOT"/app/wallpapers/*.jpg "$STAGE/wallpapers/"   # the default photos (scripts/make-wallpapers.py)
 echo "staged $(wc -l < "$STAGE/wine/system32-from-lib.txt") system32/syswow64 DLLs from lib, $(du -sh "$STAGE" | cut -f1) in all"
 
-# 0x800002: Cross confirms in system dialogs, and NEO mode: a PS4 Pro runs WinePS4 at its own clocks
-PKG="$(NO_RIGHT_SPRX=1 SFO_ATTRIBUTE=0x800002 bash "$PS4_KIT/scripts/make-pkg.sh" "$STAGE" WINE00002 "WinePS4" "$VERSION" WINEPS4 "$PSB/out" | tail -1)"
+# 0x800002: Cross confirms in system dialogs, and NEO mode: a PS4 Pro runs WinePS4-X at its own clocks
+PKG="$(NO_RIGHT_SPRX=1 SFO_ATTRIBUTE=0x800002 bash "$PS4_KIT/scripts/make-pkg.sh" "$STAGE" WPSX00001 "WinePS4-X" "$VERSION" WINEPS4 "$PSB/out" | tail -1)"
 mkdir -p "$ROOT/out"
-NAME="WinePS4-v$VERSION.pkg"
+NAME="WinePS4-X-v$VERSION.pkg"
 cp "$PKG" "$ROOT/out/$NAME"
 # (the copy onto the Windows drive can fail partway with ENOMEM under WSL: v00.73's first was 1.15 of 1.58 GB)
 [ "$(stat -c %s "$PKG")" = "$(stat -c %s "$ROOT/out/$NAME")" ] || { echo "the package's copy in out/ is short: copy $PKG again" >&2; exit 1; }

@@ -1,5 +1,5 @@
 // WinePS4's .NET tests (tests/dotnet/build.sh): the log they share. Every line goes to the console and
-// to Z:\data\WinePS4\dotnet-tests.log (/data/WinePS4 on the console, fetched by FTP), tagged with the
+// to Z:\data\WinePS4\dotnet-tests.log (/data/WinePS4-X on the console, fetched by FTP), tagged with the
 // test's name, 32 or 64-bit and the seconds since it started.
 using System;
 using System.Diagnostics;
