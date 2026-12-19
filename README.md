@@ -82,8 +82,8 @@ DLLs stand in for Windows'.
   left out. While a game runs, Steam's web window waits instead of taking memory, and comes back when the game ends.
 
 **Browser**
-- The Library includes a standalone browser using Wine's Gecko web view. Enter a web address, then use Back,
-  Forward or Reload to navigate. It is an older web engine; some modern sites may not work.
+- Open **Browser** from the Library or the Wine desktop. It uses Wine's Gecko web view; enter a web address, then
+  use Back, Forward or Reload to navigate. It is an older engine, so some modern sites may not work.
 
 **A desktop made for the PS4**
 - Windows 11's look, drawn by WinePS4-X (no Microsoft artwork): a taskbar, the Start menu, desktop icons and shortcuts,
@@ -253,8 +253,8 @@ them.
 | Where | What's there |
 |---|---|
 | Taskbar | Start, Search (opens Start), Files, Terminal and Settings, then the editors and programs you have open. A program's button brings its window to the front, or minimizes it when it's in front; Square on it gives **Close window**, **Paste text** (types the desktop's copied text into it), **Create shortcut on the desktop**, **End task** and **Task Manager**. The corner shows the keyboard, mouse and controller, and the clock. |
-| Start | Pinned: Files, Terminal, Settings, Task Manager, C: drive, Steam, the Library, **Wine config** (Wine's own winecfg: DLL overrides, Windows version, drives, audio), **Registry** (regedit) and **Tests** (the test programs). Your recent programs below. **Power**: **Restart WinePS4-X** or **Exit to the PS4 menu**, both after ending every program. |
-| The desktop | This PS4, Recycle Bin, C: drive and Terminal, then what's in `C:\users\ps4\Desktop`, shortcuts included. |
+| Start | Pinned: Files, Terminal, Settings, Task Manager, C: drive, Steam, the Library, **Wine config** (Wine's own winecfg: DLL overrides, Windows version, drives, audio), **Registry** (regedit), **Tests** and **Browser**. Your recent programs below. **Power**: **Restart WinePS4-X** or **Exit to the PS4 menu**, both after ending every program. |
+| The desktop | This PS4, Recycle Bin, C: drive, Terminal, Library and Browser, then what's in `C:\users\ps4\Desktop`, shortcuts included. |
 | Files | The places on the left: This PS4, Quick access (Desktop, Downloads, Documents, Pictures, Music, Videos), the Recycle Bin, Local Disk (C:), the whole PS4 (`/`), USB drives 1 to 8, Data (`/data`) and the PS4's own folders. Drag and drop moves on the same drive and copies to another (Ctrl copies, Shift moves). Square on a file: Run or Open, Edit in Notepad, Open in Hex editor, Set as desktop background, Create shortcut on the desktop, Cut, Copy, Rename, Delete, Delete for good, Properties. |
 | Terminal | The output of every program (the last 4000 lines). It opens by itself for console programs and `.bat` files. It has no command line. |
 | Task Manager | **Processes**: each program's CPU and memory, which run outside the PS4's seven, and End task. **Performance**: CPU and memory over 60 seconds, and how many of the seven processes are in use. |

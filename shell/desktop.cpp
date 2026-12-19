@@ -3426,13 +3426,12 @@ struct Pin {
     Icon icon;
     int action;  // see start_action
 };
-// (v01.33) Wine's own configuration and registry editor pinned; the five test programs in one Tests pin (its
-// menu), so the pins stay two rows and the six recent programs keep their room
+// (v01.33) Wine's own configuration and registry editor pinned; the test programs share one Tests pin.
 const Pin PINS[] = {
     {"Files", Icon::Folder, 0}, {"Terminal", Icon::Terminal, 1}, {"Settings", Icon::Settings, 2},
     {"Task Manager", Icon::Gauge, 9}, {"C: drive", Icon::Drive, 3}, {"Steam", Icon::Package, 8},
     {"Library", Icon::Pad, 11}, {"Wine config", Icon::Apps, 14}, {"Registry", Icon::Hex, 15},
-    {"Tests", Icon::Program, 16},
+    {"Tests", Icon::Program, 16}, {"Browser", Icon::Program, 17},
 };
 // the pins in rows of 6 (as Windows 11's), "Recent programs" below them
 constexpr int PINS_PER_ROW = 6, RECENT_TOP = 370;
@@ -3461,7 +3460,8 @@ struct DesktopIcon {
     int action;
 };
 const DesktopIcon DESKTOP_ICONS[] = {{"This PS4", Icon::Computer, 5}, {"Recycle Bin", Icon::Trash, 10}, {"C: drive", Icon::Drive, 3},
-                                     {"Terminal", Icon::Terminal, 1}, {"Library", Icon::Pad, 11}};
+                                     {"Terminal", Icon::Terminal, 1}, {"Library", Icon::Pad, 11},
+                                     {"Browser", Icon::Program, 17}};
 // the desktop's icons down columns: its own first, then the Desktop folder's files (as Windows')
 Rect desktop_slot(int i) {
     const int per_column = std::max(1, (H - TASKBAR_H - 16) / 116);
@@ -3531,6 +3531,7 @@ void start_action(int action) {
     // audio, graphics) and regedit, from the C: drive as Windows has them
     case 14: run_program(std::string(C_DRIVE) + "/windows/system32/winecfg.exe"); break;
     case 15: run_program(std::string(C_DRIVE) + "/windows/regedit.exe"); break;
+    case 17: run_program("/app0/wine/browser.exe"); break;
     case 16:  // the test programs' menu, where the Tests pin was
         for (int i = 0; i < static_cast<int>(std::size(PINS)); i++)
             if (PINS[i].action == 16) {
