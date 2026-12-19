@@ -128,6 +128,7 @@ cp "$ROOT/tests/hello32.exe" "$STAGE/wine/hello32.exe"   # the 32-bit test (WoW6
 cp "$ROOT/tests/window.exe" "$STAGE/wine/window.exe"     # the window test (wineps4.drv)
 cp "$ROOT/tests/https-test.exe" "$ROOT/tests/https-test32.exe" "$STAGE/wine/"  # the HTTPS test (Schannel, v01.21)
 cp "$ROOT/tests/mediatest.exe" "$ROOT/tests/mediatest32.exe" "$STAGE/wine/"    # the video test (winegstreamer, v01.24)
+cp "$ROOT/tests/wineps4-browser.exe" "$STAGE/wine/browser.exe"  # WinePS4-X's standalone Wine Gecko browser
 # the .NET, XNA and browser tests (tests/dotnet/build.sh, tests/build.sh), in Files > This PS4 > WinePS4-X (/app0) > tests
 mkdir -p "$STAGE/tests"
 cp "$ROOT"/tests/dotnet/*.exe "$ROOT/tests/dotnet/README.txt" "$ROOT/tests/browser.exe" "$STAGE/tests/"

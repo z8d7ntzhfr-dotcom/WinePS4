@@ -81,6 +81,10 @@ DLLs stand in for Windows'.
 - Its web views run in one process, at a lower priority than games, and its helpers that only take processes are
   left out. While a game runs, Steam's web window waits instead of taking memory, and comes back when the game ends.
 
+**Browser**
+- The Library includes a standalone browser using Wine's Gecko web view. Enter a web address, then use Back,
+  Forward or Reload to navigate. It is an older web engine; some modern sites may not work.
+
 **A desktop made for the PS4**
 - Windows 11's look, drawn by WinePS4-X (no Microsoft artwork): a taskbar, the Start menu, desktop icons and shortcuts,
   and windows you move, resize and maximize.

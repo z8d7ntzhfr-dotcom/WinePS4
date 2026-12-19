@@ -10,6 +10,8 @@ x86_64-w64-mingw32-gcc -O1 -Wall -municode -mwindows -o "$HERE/window.exe" "$HER
 x86_64-w64-mingw32-gcc -O1 -Wall -o "$HERE/wintest.exe" "$HERE/wintest.c" -lgdi32 -luser32
 # the browser test: Internet Explorer's WebBrowser control hosted by ATL (Wine's MSHTML on wine-gecko)
 x86_64-w64-mingw32-gcc -O1 -Wall -municode -mwindows -s -o "$HERE/browser.exe" "$HERE/browser.c" -lole32 -loleaut32 -luuid
+# the standalone Wine Gecko browser shown in the WinePS4-X Library
+x86_64-w64-mingw32-gcc -O1 -Wall -municode -mwindows -s -o "$HERE/wineps4-browser.exe" "$HERE/../app/browser.c" -lole32 -loleaut32 -luuid
 # the HTTPS test (secur32's Schannel through WinHTTP and WinINet), 64-bit and its 32-bit twin
 x86_64-w64-mingw32-gcc -O1 -Wall -o "$HERE/https-test.exe" "$HERE/https-test.c" "$HERE/https-winhttp.c" -lwinhttp -lwininet -luser32
 "$HOME/wine-ps4-build/install/wine-wow64/bin/winegcc" -b i686-windows -mconsole -o "$HERE/https-test32.exe" \

@@ -53,7 +53,8 @@ Everything runs in WSL (Ubuntu), with this repository at `~/wineps4` and ps4-kit
    release tag and builds `steam_api.dll` and `steam_api64.dll` into `deps/gbe-out` (never committed). Without it the
    package builds and Settings > Apps says it isn't there.
 
-6. **The test programs**: `tests/build.sh` (mingw-w64, and the Wine build's `winegcc` for the 32-bit one).
+6. **The test programs and WinePS4-X browser**: `tests/build.sh` (mingw-w64, and the Wine build's `winegcc` for
+   the 32-bit tests). It creates the browser executable that the package installs in the Library.
 
 7. **The app and its package**:
 

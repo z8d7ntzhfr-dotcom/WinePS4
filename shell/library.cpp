@@ -410,6 +410,13 @@ std::vector<LibraryItem> library_scan(PathResolver resolve) {
     bool changed = false;
     std::vector<LibraryItem> items;
     const long long now = static_cast<long long>(std::time(nullptr));
+    const std::string browser_path = "/app0/wine/browser.exe";
+
+    if (is_file(browser_path) && !saved.hidden.count(browser_path) &&
+        std::find(saved.programs.begin(), saved.programs.end(), browser_path) == saved.programs.end()) {
+        saved.programs.push_back(browser_path);
+        changed = true;
+    }
 
     // Steam's games: an app manifest in each of its library folders (steamapps/libraryfolders.vdf)
     const std::string steam = resolve("C:\\Program Files (x86)\\Steam");
@@ -501,8 +508,10 @@ std::vector<LibraryItem> library_scan(PathResolver resolve) {
         LibraryItem it;
         it.key = it.path = it.icon = path;
         it.folder = folder_of(path);
-        it.title = saved.titles.count(path) ? saved.titles[path] : program_title(path);
-        it.detail = base_name(path);
+        it.title = saved.titles.count(path) ? saved.titles[path] : (path == browser_path ? "Browser" : program_title(path));
+        it.detail = path == browser_path ? "WinePS4-X" : base_name(path);
+        if (path == browser_path)
+            it.icon = "/app0/sce_sys/icon0.png";
         it.played = saved.played.count(path) ? saved.played[path] : 0;
         it.cover = custom_cover({stem(base_name(path)), program_title(path), it.title}, it.folder);
         items.push_back(it);
