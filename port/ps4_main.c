@@ -2093,7 +2093,7 @@ static void start_guard( void )
     ps4_kit_start_starvation_guard( 250, 1000, PS4_PRIO_GUARD_BOOST, 2 );
 }
 
-/* A program's threads below the desktop's, a launcher's web helper below the games (include/
+/* A program's threads below the desktop's, the browser and a launcher's web helper below the games (include/
  * ps4_prio.h); set as the process starts, before Wine starts threads (a process the desktop forked would
  * have kept the priority of the desktop's thread that started it) */
 extern void ps4_program_cores( void );  /* (port/ps4_wine_port.c, v01.16) */
@@ -2113,6 +2113,13 @@ static void program_env( const char *image )
 
     if (!image) return;
     name = slash ? slash + 1 : ((slash = strrchr( image, '/' )) ? slash + 1 : image);
+    if (!strcasecmp( name, "wineps4-browser.exe" ))
+    {
+        /* Stop browser allocations while 512 MiB remains free for the rest of the app. */
+        if (!getenv( "WINEPS4_DIRECT_RESERVE_MB" )) setenv( "WINEPS4_DIRECT_RESERVE_MB", "512", 1 );
+        if (!getenv( "WINEPS4_REAL_RAM" )) setenv( "WINEPS4_REAL_RAM", "0", 1 );
+        logf_( "wineps4: WinePS4-X browser: using a 512 MiB direct-memory threshold and reporting conservative RAM\n" );
+    }
     for (i = 0; i < sizeof(gl_2001) / sizeof(gl_2001[0]); i++)
         if (!strcasecmp( name, gl_2001[i] ))
         {
@@ -2302,15 +2309,23 @@ static void program_profile( const char *image )
 
 static void program_priority( const char *image )
 {
-    const int priority = ps4_is_web_helper( image ) ? PS4_PRIO_WEB : PS4_PRIO_PROGRAM;
+    const char *name = image, *p;
+    int browser, priority;
     const char *rr = getenv( "WINEPS4_THREADS_RR" );
+
+    for (p = image; *p; p++)
+        if (*p == '\\' || *p == '/') name = p + 1;
+    browser = !strcasecmp( name, "wineps4-browser.exe" );
+    priority = ps4_is_web_helper( image ) || browser ? PS4_PRIO_WEB : PS4_PRIO_PROGRAM;
 
     /* ps4_program_cores(): (v01.18) not called; its setting left in v01.17 (no effect), but a value saved
      * before stayed in env.txt and still kept programs to cores 0-5 */
 
     ps4_kit_set_new_thread_priority( priority );
     ps4_kit_set_thread_priority( priority );
-    if (priority == PS4_PRIO_WEB)
+    if (browser)
+        logf_( "wineps4: process %d: WinePS4-X browser: below games (priority %d)\n", (int)getpid(), priority );
+    else if (ps4_is_web_helper( image ))
         logf_( "wineps4: process %d: a launcher's web helper: below the games (priority %d)\n", (int)getpid(), priority );
     /* Windows gives threads of one priority turns (time slices) and code written for it counts on them:
      * a game's workers that spin or yield while another of them, ready on the same core, never ran (the

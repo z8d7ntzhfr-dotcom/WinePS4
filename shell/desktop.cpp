@@ -1312,7 +1312,7 @@ const Toggle TOGGLES[] = {
     {"Starvation guard","A thread left without a core for a second is raised for a moment; applies when WinePS4-X starts again", "WINEPS4_GUARD", "", "0"},
     {"C: drive check","At every start, the C: drive is checked for the Windows files every start needs; when some are missing (deleted over FTP, or lost when the console was switched off), the missing ones are put back from WinePS4-X's package and nothing you changed is replaced; off: as before v01.32; applies when WinePS4-X starts again", "WINEPS4_PREFIX_REPAIR", "", "0"},
     {"GTA IV video memory","GTA IV gets 2048 MB of video memory, not 512 MB: in its process Wine's Windows graphics say 128 MB of video memory, so the game reads the shared memory (as DXVK's own GTA IV rule), and the machine is said to have 4096 MB, half of which that is; off: 512 MB, as before v01.34; applies when GTA IV starts again", "WINEPS4_GTA4_VRAM", "", "0"},
-    {"Programs see the PS4's memory","Windows programs are told the machine has the app's memory (about 5 GB), not the 636 MB the PS4's system gives (less than they were told is free: games checking for 1-2 GB of RAM took it); Chromium programs (Steam's web helper) keep 636 MB; off: 636 MB for all, as before v01.36; applies to programs started after", "WINEPS4_REAL_RAM", "", "0"},
+    {"Programs see the PS4's memory","Windows programs are told the machine has the app's memory (about 5 GB), not the 636 MB the PS4's system gives (less than they were told is free: games checking for 1-2 GB of RAM took it); Chromium programs and WinePS4-X's browser keep 636 MB by default; off: 636 MB for all, as before v01.36; applies to programs started after", "WINEPS4_REAL_RAM", "", "0"},
     {"Server waits with kqueue","Wine's server (wineserver) is woken with only the descriptors that are ready (the kernel's kqueue), not by checking every open one each time; off: poll() over all of them, as before v01.20; applies when WinePS4-X starts again", "WINEPS4_SERVER_KQUEUE", "", "0"},
     {"Folder change watching","A program that waits for changes in a folder (launchers, Java's watch service, editors) is told of them: the PS4 has no inotify, so watched folders are listed again every 25 ms to 2 s and compared; off: such a wait never ends, as before v01.20; applies when WinePS4-X starts again", "WINEPS4_DIR_POLL", "", "0"},
     {"Heap: delay frees", "For a game that crashes using memory it has just freed: each freed heap block is held back for a while before it can be handed out again (Proton's WINE_HEAP_DELAY_FREE); costs some memory; best set for one game on its own settings page; applies to programs started after", "WINE_HEAP_DELAY_FREE", "1", ""},
@@ -3531,7 +3531,7 @@ void start_action(int action) {
     // audio, graphics) and regedit, from the C: drive as Windows has them
     case 14: run_program(std::string(C_DRIVE) + "/windows/system32/winecfg.exe"); break;
     case 15: run_program(std::string(C_DRIVE) + "/windows/regedit.exe"); break;
-    case 17: run_program("/app0/wine/browser.exe"); break;
+    case 17: run_program("/app0/wine/wineps4-browser.exe"); break;
     case 16:  // the test programs' menu, where the Tests pin was
         for (int i = 0; i < static_cast<int>(std::size(PINS)); i++)
             if (PINS[i].action == 16) {

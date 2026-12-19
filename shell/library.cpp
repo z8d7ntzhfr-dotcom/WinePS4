@@ -410,7 +410,7 @@ std::vector<LibraryItem> library_scan(PathResolver resolve) {
     bool changed = false;
     std::vector<LibraryItem> items;
     const long long now = static_cast<long long>(std::time(nullptr));
-    const std::string browser_path = "/app0/wine/browser.exe";
+    const std::string browser_path = "/app0/wine/wineps4-browser.exe";
 
     if (is_file(browser_path) && !saved.hidden.count(browser_path) &&
         std::find(saved.programs.begin(), saved.programs.end(), browser_path) == saved.programs.end()) {

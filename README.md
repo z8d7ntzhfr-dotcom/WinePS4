@@ -35,7 +35,8 @@ windows, a taskbar, a Start menu and your files. Steam signs in and downloads ga
 from your files. GTA IV and Bully: Scholarship Edition play.
 
 WinePS4-X is early work. Steam and some games run, many programs don't yet, and the PS4's limits show: an app gets
-seven processes and about 1 GiB of memory for all of them (see [Good to know](#good-to-know)).
+seven processes and about 4.5 GiB of direct memory shared by Wine's programs, allocated as needed (see
+[Good to know](#good-to-know)).
 
 You bring your own programs: no Windows files, programs or games are in this repository or its releases. Wine's own
 DLLs stand in for Windows'.
@@ -83,7 +84,11 @@ DLLs stand in for Windows'.
 
 **Browser**
 - Open **Browser** from the Library or the Wine desktop. It uses Wine's Gecko web view; enter a web address, then
-  use Back, Forward or Reload to navigate. It is an older engine, so some modern sites may not work.
+  use Back, Forward or Reload to navigate. It is an older engine, so some modern sites may not work. The browser
+  runs below games and uses a 512 MiB free-pool threshold by default, allowing up to roughly 4 GiB for its use when
+  the pool is otherwise free. This is a threshold, not a dedicated reservation. It is told the PS4 has 636 MiB by
+  default so Gecko sizes its caches conservatively; the existing `WINEPS4_DIRECT_RESERVE_MB` and
+  `WINEPS4_REAL_RAM` settings override these defaults.
 
 **A desktop made for the PS4**
 - Windows 11's look, drawn by WinePS4-X (no Microsoft artwork): a taskbar, the Start menu, desktop icons and shortcuts,
@@ -376,9 +381,9 @@ set up for the base PS4's GPU, so games' 3D may not draw right there. Reports ar
 
 - **Processes:** the PS4 runs seven processes for an app. Windows' services and helpers start outside them, and so
   does a program started while seven run, when there's room for it.
-- **Memory:** the programs' processes share about 1 GiB of the PS4's memory. Steam's web views take much of it.
-  When it's nearly gone, the Memory guard ends Steam's web window instead of letting the app stand still; Steam may
-  then need starting again.
+- **Memory:** Wine's programs share about 4.5 GiB of the app's direct-memory pool. Pages are allocated as programs
+  use them, and 256 MiB is kept for WinePS4-X itself. The available amount varies with the console and other running
+  programs; the Memory guard can end Steam's web window before memory pressure stalls the app.
 - **CPU:** seven 1.6 GHz Jaguar cores, without AVX2. Launchers' web pages are drawn on the CPU, so they're slow.
   WinePS4-X runs wineserver and the desktop ahead of programs, and launchers' web helpers behind games.
 - **Graphics:** one display mode, 1920 x 1080 at 60 Hz, and one program at a time on the GPU.
